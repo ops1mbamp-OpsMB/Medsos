@@ -3,12 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI CLIPPING STUDIO UNLIMITED</title>
-  <!-- Tailwind CSS -->
+  <title>AI CLIPPING STUDIO UNLIMITED — Pro Template Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script>
     tailwind.config = {
@@ -41,38 +38,24 @@
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #07070D; }
     ::-webkit-scrollbar-thumb { background: #24243D; border-radius: 999px; }
     ::-webkit-scrollbar-thumb:hover { background: #A855F7; }
-
-    .neon-gradient {
-      background: linear-gradient(135deg, #A855F7 0%, #7C3AED 50%, #6366F1 100%);
-    }
+    .neon-gradient { background: linear-gradient(135deg, #A855F7 0%, #7C3AED 50%, #6366F1 100%); }
     .neon-text {
       background: linear-gradient(90deg, #E879F9, #A855F7, #818CF8);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .glass-card {
-      background: rgba(17, 17, 29, 0.92);
-      border: 1px solid #24243D;
-      border-radius: 1rem;
-    }
-    .glass-card:hover {
-      border-color: rgba(168, 85, 247, 0.4);
-    }
+    .glass-card { background: rgba(17, 17, 29, 0.92); border: 1px solid #24243D; border-radius: 1rem; }
+    .glass-card:hover { border-color: rgba(168, 85, 247, 0.4); }
     @keyframes pulseGlow {
       0%, 100% { box-shadow: 0 0 22px rgba(168,85,247,0.45), 0 0 8px rgba(124,58,237,0.4); }
       50% { box-shadow: 0 0 42px rgba(168,85,247,0.75), 0 0 18px rgba(99,102,241,0.65); }
     }
-    .btn-generate-glow {
-      animation: pulseGlow 2.6s infinite ease-in-out;
-    }
-    input[type="range"] {
-      accent-color: #A855F7;
-    }
+    .btn-generate-glow { animation: pulseGlow 2.6s infinite ease-in-out; }
+    input[type="range"] { accent-color: #A855F7; }
     .nav-active {
       background: linear-gradient(90deg, rgba(168,85,247,0.22), rgba(124,58,237,0.08));
       border-left: 3px solid #A855F7;
@@ -80,18 +63,14 @@
     }
     .tab-content { display: none; }
     .tab-content.active { display: block; animation: fadeIn 0.25s ease; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col md:flex-row bg-void text-crisp">
 
-  <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed top-4 right-4 z-[999] flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
 
-  <!-- Mobile Top Header -->
+  <!-- Mobile Header -->
   <header class="md:hidden sticky top-0 z-40 flex items-center justify-between px-4 py-3 bg-surface/95 backdrop-blur border-b border-borderDark">
     <div class="flex items-center gap-2.5">
       <button onclick="toggleMobileDrawer()" class="p-2 rounded-lg bg-surfaceLight border border-borderDark text-crisp" aria-label="Menu">
@@ -103,17 +82,16 @@
         </div>
         <div>
           <div class="text-xs font-extrabold tracking-wider leading-none">AI CLIPPING</div>
-          <div class="text-[10px] font-bold neon-text leading-tight">STUDIO UNLIMITED</div>
+          <div class="text-[10px] font-bold neon-text leading-tight">PRO TEMPLATES</div>
         </div>
       </div>
     </div>
     <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-neon/20 text-neon border border-neon/40">UNLIMITED</span>
   </header>
 
-  <!-- Mobile Drawer Overlay -->
   <div id="mobileOverlay" onclick="toggleMobileDrawer()" class="fixed inset-0 bg-black/70 z-40 hidden md:hidden"></div>
 
-  <!-- Sidebar Navigation -->
+  <!-- Sidebar -->
   <aside id="sidebar" class="fixed md:sticky top-0 left-0 z-50 h-screen w-64 bg-surface border-r border-borderDark flex flex-col transition-transform duration-300 -translate-x-full md:translate-x-0 shrink-0">
     <div class="p-4 border-b border-borderDark flex items-center justify-between">
       <div class="flex items-center gap-3 overflow-hidden">
@@ -122,10 +100,10 @@
         </div>
         <div class="sidebar-label truncate">
           <h1 class="text-sm font-black tracking-wide leading-tight">AI CLIPPING</h1>
-          <p class="text-[11px] font-bold neon-text">STUDIO UNLIMITED</p>
+          <p class="text-[11px] font-bold neon-text">PRO TEMPLATES</p>
         </div>
       </div>
-      <button onclick="toggleSidebarCollapse()" class="hidden md:flex w-7 h-7 items-center justify-center rounded-lg bg-surfaceLight border border-borderDark text-gray-400 hover:text-white" title="Lipat Sidebar">
+      <button onclick="toggleSidebarCollapse()" class="hidden md:flex w-7 h-7 items-center justify-center rounded-lg bg-surfaceLight border border-borderDark text-gray-400 hover:text-white">
         <i id="collapseIcon" class="fa-solid fa-chevron-left text-xs"></i>
       </button>
       <button onclick="toggleMobileDrawer()" class="md:hidden text-gray-400 hover:text-white p-1">
@@ -138,26 +116,24 @@
     <div class="p-3 border-t border-borderDark sidebar-label">
       <div class="rounded-xl p-3 bg-gradient-to-br from-neon/15 to-indigo-600/10 border border-neon/30">
         <div class="flex items-center justify-between mb-1">
-          <span class="text-xs font-bold text-neon flex items-center gap-1.5">
-            <i class="fa-solid fa-infinity"></i> UNLIMITED MODE
-          </span>
+          <span class="text-xs font-bold text-neon flex items-center gap-1.5"><i class="fa-solid fa-infinity"></i> UNLIMITED MODE</span>
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         </div>
-        <p class="text-[11px] text-gray-300 leading-snug">Tanpa kredit, tanpa token, semua template & fitur editing terbuka.</p>
+        <p class="text-[11px] text-gray-300 leading-snug">8 Template ala CapCut, AI Review Video, Audio & Color Grading aktif.</p>
       </div>
     </div>
   </aside>
 
-  <!-- Main Content Area -->
+  <!-- Main Content -->
   <main class="flex-1 min-w-0 flex flex-col">
     <div class="hidden md:flex items-center justify-between px-6 py-3.5 border-b border-borderDark bg-surface/60 backdrop-blur sticky top-0 z-30">
       <div>
         <h2 id="pageTitle" class="text-lg font-bold tracking-tight">Dashboard</h2>
-        <p id="pageSubtitle" class="text-xs text-gray-400">TEMPEL LINK → GENERATE → DOWNLOAD → SHARE</p>
+        <p id="pageSubtitle" class="text-xs text-gray-400">UPLOAD → AI REVIEW → PILIH TEMPLATE ALA CAPCUT → EXPORT</p>
       </div>
       <div class="flex items-center gap-3">
         <span id="backendBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
-          <i class="fa-solid fa-shield-check"></i> Lokal & Aman (Audio+Durasi Fixed)
+          <i class="fa-solid fa-sparkles"></i> AI Template Engine Aktif
         </span>
         <button onclick="switchTab('new-project')" class="px-4 py-2 rounded-xl text-xs font-bold neon-gradient text-white shadow-neon hover:opacity-95 transition">
           <i class="fa-solid fa-plus mr-1"></i> Proyek Baru
@@ -174,133 +150,87 @@
           <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div class="space-y-2 max-w-2xl">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neon/20 border border-neon/40 text-neon text-xs font-bold">
-                <i class="fa-solid fa-bolt"></i> ONE CLICK AUTOMATION • UNLIMITED
+                <i class="fa-solid fa-clapperboard"></i> AUTO-TEMPLATE ALA CAPCUT • UNLIMITED
               </div>
               <h1 class="text-2xl md:text-4xl font-black tracking-tight">
-                Ubah Video Panjang Jadi <span class="neon-text">Klip Siap Upload</span> Sekali Klik
+                AI Review Video & <span class="neon-text">Template Proyek Otomatis</span>
               </h1>
               <p class="text-sm text-gray-300 leading-relaxed">
-                Tidak perlu editing manual, tidak perlu pasang subtitle satu per satu. Tempel URL atau upload file video, biarkan AI memotong, menambahkan subtitle karaoke sinkron, musik latar, dan metadata konten secara otomatis.
+                Upload video Anda, biarkan AI me-review rasio & durasi lalu otomatis memasangkan tema visual, color grading, transisi beat, subtitle karaoke, dan musik latar yang serasi.
               </p>
             </div>
-            <button onclick="openOneClickGenerator()" class="btn-generate-glow neon-gradient text-white font-black text-base md:text-lg px-7 py-4 rounded-2xl shadow-neon-strong hover:scale-[1.02] transition flex items-center justify-center gap-3 shrink-0">
-              <i class="fa-solid fa-wand-magic-sparkles text-xl"></i>
-              GENERATE VIDEO SEKARANG
+            <button onclick="switchTab('new-project')" class="btn-generate-glow neon-gradient text-white font-black text-base md:text-lg px-7 py-4 rounded-2xl shadow-neon-strong hover:scale-[1.02] transition flex items-center justify-center gap-3 shrink-0">
+              <i class="fa-solid fa-wand-magic-sparkles text-xl"></i> UPLOAD & REVIEW AI
             </button>
           </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="glass-card p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs text-gray-400 font-medium">Total Video Diproses</span>
-              <span class="w-8 h-8 rounded-lg bg-neon/15 text-neon flex items-center justify-center"><i class="fa-solid fa-film"></i></span>
-            </div>
+            <div class="flex items-center justify-between mb-2"><span class="text-xs text-gray-400 font-medium">Total Video Diproses</span><span class="w-8 h-8 rounded-lg bg-neon/15 text-neon flex items-center justify-center"><i class="fa-solid fa-film"></i></span></div>
             <div id="statTotalVideos" class="text-2xl font-black">0</div>
             <div class="text-[11px] text-emerald-400 mt-1"><i class="fa-solid fa-infinity"></i> Tanpa batas kuota</div>
           </div>
-
           <div class="glass-card p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs text-gray-400 font-medium">Total Klip Berhasil</span>
-              <span class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center"><i class="fa-solid fa-scissors"></i></span>
-            </div>
+            <div class="flex items-center justify-between mb-2"><span class="text-xs text-gray-400 font-medium">Total Klip Berhasil</span><span class="w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-400 flex items-center justify-center"><i class="fa-solid fa-scissors"></i></span></div>
             <div id="statTotalClips" class="text-2xl font-black">0</div>
             <div class="text-[11px] text-gray-400 mt-1">Siap diunduh & dipublikasikan</div>
           </div>
-
           <div class="glass-card p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs text-gray-400 font-medium">Rendering Progress</span>
-              <span class="w-8 h-8 rounded-lg bg-fuchsia-500/15 text-fuchsia-400 flex items-center justify-center"><i class="fa-solid fa-microchip"></i></span>
-            </div>
-            <div id="statRenderStatus" class="text-xl font-bold text-emerald-400">Idle (Siap)</div>
-            <div class="w-full h-1.5 bg-surfaceLight rounded-full mt-2 overflow-hidden">
-              <div id="statRenderBar" class="h-full neon-gradient w-0 transition-all duration-300"></div>
-            </div>
+            <div class="flex items-center justify-between mb-2"><span class="text-xs text-gray-400 font-medium">Template Aktif</span><span class="w-8 h-8 rounded-lg bg-fuchsia-500/15 text-fuchsia-400 flex items-center justify-center"><i class="fa-solid fa-palette"></i></span></div>
+            <div id="statActiveTemplate" class="text-lg font-bold text-neon truncate">Viral Podcast Neon</div>
+            <div class="text-[11px] text-gray-400 mt-1">8 tema siap pakai</div>
           </div>
-
           <div class="glass-card p-5">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs text-gray-400 font-medium">Penyimpanan Browser</span>
-              <span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-hard-drive"></i></span>
-            </div>
+            <div class="flex items-center justify-between mb-2"><span class="text-xs text-gray-400 font-medium">Penyimpanan Browser</span><span class="w-8 h-8 rounded-lg bg-cyan-500/15 text-cyan-400 flex items-center justify-center"><i class="fa-solid fa-hard-drive"></i></span></div>
             <div id="statStorageUsed" class="text-2xl font-black">0 KB</div>
-            <div class="text-[11px] text-gray-400 mt-1">Tergantung kapasitas perangkat</div>
+            <div class="text-[11px] text-gray-400 mt-1">Metadata tersimpan lokal</div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 glass-card p-5 space-y-4">
             <div class="flex items-center justify-between">
-              <h3 class="font-bold text-base flex items-center gap-2">
-                <i class="fa-solid fa-clock-rotate-left text-neon"></i> Proyek Terbaru
-              </h3>
+              <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-neon"></i> Proyek Terbaru</h3>
               <button onclick="switchTab('my-videos')" class="text-xs text-neon hover:underline">Lihat Semua Klip →</button>
             </div>
             <div id="dashboardRecentList" class="space-y-3"></div>
           </div>
-
-          <div class="glass-card p-5 space-y-4">
-            <h3 class="font-bold text-base flex items-center gap-2">
-              <i class="fa-solid fa-bolt text-amber-400"></i> Akses Cepat
-            </h3>
-            <div class="grid grid-cols-1 gap-2.5">
-              <button onclick="switchTab('new-project')" class="flex items-center gap-3 p-3 rounded-xl bg-surfaceLight border border-borderDark hover:border-neon/50 transition text-left">
-                <i class="fa-solid fa-link text-neon w-5 text-center"></i>
-                <div>
-                  <div class="text-sm font-semibold">Input URL / Upload Video</div>
-                  <div class="text-[11px] text-gray-400">YouTube, TikTok, Reels, Lokal</div>
-                </div>
-              </button>
-              <button onclick="switchTab('ai-subtitle')" class="flex items-center gap-3 p-3 rounded-xl bg-surfaceLight border border-borderDark hover:border-neon/50 transition text-left">
-                <i class="fa-solid fa-closed-captioning text-fuchsia-400 w-5 text-center"></i>
-                <div>
-                  <div class="text-sm font-semibold">Studio Subtitle Karaoke</div>
-                  <div class="text-[11px] text-gray-400">ID / EN / AR & Sinkronisasi</div>
-                </div>
-              </button>
-              <button onclick="switchTab('audio-library')" class="flex items-center gap-3 p-3 rounded-xl bg-surfaceLight border border-borderDark hover:border-neon/50 transition text-left">
-                <i class="fa-solid fa-music text-indigo-400 w-5 text-center"></i>
-                <div>
-                  <div class="text-sm font-semibold">Perpustakaan Audio</div>
-                  <div class="text-[11px] text-gray-400">10 Kategori & Audio Ducking</div>
-                </div>
-              </button>
-              <button onclick="switchTab('batch-generator')" class="flex items-center gap-3 p-3 rounded-xl bg-surfaceLight border border-borderDark hover:border-neon/50 transition text-left">
-                <i class="fa-solid fa-layer-group text-emerald-400 w-5 text-center"></i>
-                <div>
-                  <div class="text-sm font-semibold">Batch Generator</div>
-                  <div class="text-[11px] text-gray-400">Proses banyak video sekaligus</div>
-                </div>
-              </button>
-            </div>
+          <div class="glass-card p-5 space-y-3">
+            <h3 class="font-bold text-base flex items-center gap-2"><i class="fa-solid fa-bolt text-amber-400"></i> Akses Cepat</h3>
+            <button onclick="switchTab('templates')" class="w-full flex items-center gap-3 p-3 rounded-xl bg-surfaceLight border border-borderDark hover:border-neon/50 transition text-left">
+              <i class="fa-solid fa-shapes text-neon w-5 text-center"></i>
+              <div><div class="text-sm font-semibold">Galeri 8 Template Pro</div><div class="text-[11px] text-gray-400">Tema, Filter, Beat Zoom & Musik</div></div>
+            </button>
+            <button onclick="switchTab('my-videos')" class="w-full flex items-center gap-3 p-3 rounded-xl bg-surfaceLight border border-borderDark hover:border-neon/50 transition text-left">
+              <i class="fa-solid fa-play text-emerald-400 w-5 text-center"></i>
+              <div><div class="text-sm font-semibold">Studio Preview & Export</div><div class="text-[11px] text-gray-400">Edit cepat & download video + audio</div></div>
+            </button>
+            <button onclick="switchTab('audio-library')" class="w-full flex items-center gap-3 p-3 rounded-xl bg-surfaceLight border border-borderDark hover:border-neon/50 transition text-left">
+              <i class="fa-solid fa-music text-indigo-400 w-5 text-center"></i>
+              <div><div class="text-sm font-semibold">Musik & Voice Clarity</div><div class="text-[11px] text-gray-400">Backsound chord & penguat vokal</div></div>
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- 2. NEW PROJECT -->
+      <!-- 2. NEW PROJECT + AI VIDEO REVIEW -->
       <section id="tab-new-project" class="tab-content space-y-6">
         <div class="glass-card p-6 space-y-6">
           <div>
-            <h3 class="text-xl font-bold flex items-center gap-2">
-              <i class="fa-solid fa-cloud-arrow-up text-neon"></i> Input Video Multi-Source
-            </h3>
-            <p class="text-xs text-gray-400 mt-1">Pilih sumber video dari platform media sosial atau upload file video asli dari HP / Laptop.</p>
+            <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-cloud-arrow-up text-neon"></i> Input Video & AI Review Otomatis</h3>
+            <p class="text-xs text-gray-400 mt-1">Upload video asli untuk mendapatkan review AI otomatis serta rekomendasi template CapCut-style paling cocok.</p>
           </div>
 
           <div class="flex flex-wrap gap-2" id="sourcePills">
             <button data-src="youtube" onclick="selectSourcePlatform('youtube')" class="src-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-neon bg-neon/20 text-white flex items-center gap-2"><i class="fa-brands fa-youtube text-red-500"></i> YouTube</button>
-            <button data-src="facebook" onclick="selectSourcePlatform('facebook')" class="src-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-borderDark bg-surfaceLight text-gray-300 flex items-center gap-2"><i class="fa-brands fa-facebook text-blue-500"></i> Facebook</button>
-            <button data-src="instagram" onclick="selectSourcePlatform('instagram')" class="src-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-borderDark bg-surfaceLight text-gray-300 flex items-center gap-2"><i class="fa-brands fa-instagram text-pink-500"></i> Instagram Reels</button>
             <button data-src="tiktok" onclick="selectSourcePlatform('tiktok')" class="src-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-borderDark bg-surfaceLight text-gray-300 flex items-center gap-2"><i class="fa-brands fa-tiktok text-white"></i> TikTok</button>
-            <button data-src="twitter" onclick="selectSourcePlatform('twitter')" class="src-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-borderDark bg-surfaceLight text-gray-300 flex items-center gap-2"><i class="fa-brands fa-x-twitter text-gray-200"></i> X / Twitter</button>
-            <button data-src="gdrive" onclick="selectSourcePlatform('gdrive')" class="src-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-borderDark bg-surfaceLight text-gray-300 flex items-center gap-2"><i class="fa-brands fa-google-drive text-emerald-400"></i> Google Drive</button>
-            <button data-src="dropbox" onclick="selectSourcePlatform('dropbox')" class="src-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-borderDark bg-surfaceLight text-gray-300 flex items-center gap-2"><i class="fa-brands fa-dropbox text-sky-400"></i> Dropbox</button>
+            <button data-src="instagram" onclick="selectSourcePlatform('instagram')" class="src-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-borderDark bg-surfaceLight text-gray-300 flex items-center gap-2"><i class="fa-brands fa-instagram text-pink-500"></i> Instagram</button>
+            <button data-src="facebook" onclick="selectSourcePlatform('facebook')" class="src-pill px-3.5 py-2 rounded-xl text-xs font-semibold border border-borderDark bg-surfaceLight text-gray-300 flex items-center gap-2"><i class="fa-brands fa-facebook text-blue-500"></i> Facebook</button>
           </div>
 
           <div class="space-y-2">
-            <label class="text-xs font-semibold text-gray-300">URL Video Sumber</label>
+            <label class="text-xs font-semibold text-gray-300">URL Video Sumber (Opsional)</label>
             <div class="flex flex-col sm:flex-row gap-3">
               <input id="videoUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=... atau tempel link video"
                 class="flex-1 bg-void border border-borderDark rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-neon transition" />
@@ -308,114 +238,89 @@
                 <i class="fa-solid fa-wand-sparkles text-neon mr-1"></i> Contoh URL
               </button>
             </div>
-            <p class="text-[11px] text-amber-400/90 flex items-start gap-1.5">
-              <i class="fa-solid fa-circle-info mt-0.5"></i>
-              <span>Jika platform membatasi pengunduhan otomatis atau dilindungi hak cipta, silakan upload file video asli di bawah ini agar suara & gambar asli bisa direkam.</span>
-            </p>
           </div>
 
           <div id="dropZone" onclick="document.getElementById('localVideoInput').click()"
             class="border-2 border-dashed border-borderDark hover:border-neon rounded-2xl p-8 text-center cursor-pointer bg-void/60 transition space-y-2">
             <input id="localVideoInput" type="file" accept="video/*" class="hidden" onchange="handleLocalFileSelect(event)" />
-            <div class="w-14 h-14 mx-auto rounded-2xl bg-neon/15 text-neon flex items-center justify-center text-2xl">
-              <i class="fa-solid fa-file-video"></i>
-            </div>
-            <div class="font-bold text-sm">Upload File Video dari HP / Laptop</div>
-            <div class="text-xs text-gray-400">Seret & lepas file MP4, MOV, WEBM atau klik untuk memilih</div>
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-neon/15 text-neon flex items-center justify-center text-2xl"><i class="fa-solid fa-file-video"></i></div>
+            <div class="font-bold text-sm">Upload File Video dari HP / Laptop (Disarankan)</div>
+            <div class="text-xs text-gray-400">MP4, MOV, WEBM — AI akan langsung me-review resolusi, rasio, durasi & menyarankan template</div>
             <div id="uploadedFileInfo" class="hidden mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-semibold border border-emerald-500/30"></div>
+          </div>
+
+          <!-- AI VIDEO REVIEW PANEL -->
+          <div id="aiReviewPanel" class="hidden rounded-2xl p-5 bg-gradient-to-br from-neon/10 via-surfaceLight to-indigo-950/30 border border-neon/40 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-bold text-sm text-neon"><i class="fa-solid fa-robot"></i> Hasil Review AI Video Anda</div>
+              <span id="aiReviewScore" class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-xs font-black">Skor Kesiapan: 92/100</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-void/70 border border-borderDark"><div class="text-gray-400 text-[10px]">Resolusi Asli</div><div id="rvRes" class="font-bold mt-0.5">-</div></div>
+              <div class="p-3 rounded-xl bg-void/70 border border-borderDark"><div class="text-gray-400 text-[10px]">Durasi Video</div><div id="rvDur" class="font-bold mt-0.5">-</div></div>
+              <div class="p-3 rounded-xl bg-void/70 border border-borderDark"><div class="text-gray-400 text-[10px]">Orientasi</div><div id="rvOrient" class="font-bold mt-0.5">-</div></div>
+              <div class="p-3 rounded-xl bg-void/70 border border-borderDark"><div class="text-gray-400 text-[10px]">Rekomendasi Template</div><div id="rvTpl" class="font-bold text-neon mt-0.5">-</div></div>
+            </div>
+            <p id="rvAdvice" class="text-xs text-gray-300 leading-relaxed"></p>
+            <button onclick="applyRecommendedTemplate()" class="px-4 py-2 rounded-xl neon-gradient text-white text-xs font-bold shadow-neon">
+              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> Terapkan Template Rekomendasi AI
+            </button>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="text-xs font-semibold text-gray-300 block mb-1.5">Judul / Topik Video (Opsional)</label>
-              <input id="projectTitleInput" type="text" placeholder="Misal: Podcast Rahasia Sukses Bisnis Digital"
-                class="w-full bg-void border border-borderDark rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-neon" />
+              <label class="text-xs font-semibold text-gray-300 block mb-1.5">Judul / Topik Video</label>
+              <input id="projectTitleInput" type="text" placeholder="Misal: Konten Motivasi / Review Produk" class="w-full bg-void border border-borderDark rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-neon" />
             </div>
             <div>
-              <label class="text-xs font-semibold text-gray-300 block mb-1.5">Jumlah Klip yang Diinginkan</label>
-              <select id="clipCountInput" class="w-full bg-void border border-borderDark rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-neon">
-                <option value="1">1 Klip Terbaik</option>
-                <option value="2">2 Klip Pilihan</option>
-                <option value="3" selected>3 Klip Viral Potensial</option>
-                <option value="5">5 Klip Lengkap</option>
-              </select>
+              <label class="text-xs font-semibold text-gray-300 block mb-1.5">Pilih Paket Template Proyek</label>
+              <select id="quickTemplateSelect" onchange="applyTemplateById(this.value)" class="w-full bg-void border border-borderDark rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-neon"></select>
             </div>
           </div>
 
           <div class="pt-2">
             <button onclick="startOneClickPipeline()" class="w-full btn-generate-glow neon-gradient text-white font-black text-base md:text-xl py-4 rounded-2xl shadow-neon-strong hover:opacity-95 transition flex items-center justify-center gap-3">
-              <i class="fa-solid fa-bolt"></i> GENERATE VIDEO SEKARANG
+              <i class="fa-solid fa-bolt"></i> GENERATE TEMPLATE & VIDEO SEKARANG
             </button>
           </div>
         </div>
       </section>
 
-      <!-- 3. AUTO CLIPPING ENGINE -->
+      <!-- 3. AUTO CLIPPING -->
       <section id="tab-auto-clipping" class="tab-content space-y-6">
         <div class="glass-card p-6 space-y-6">
           <div>
             <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-scissors text-neon"></i> AI Auto Clipping Engine</h3>
-            <p class="text-xs text-gray-400 mt-1">Atur durasi klip, deteksi hook pembuka, dan penghapusan jeda kosong otomatis.</p>
+            <p class="text-xs text-gray-400 mt-1">Atur durasi klip dan deteksi momen terbaik.</p>
           </div>
-
-          <div class="space-y-2.5">
-            <label class="text-xs font-semibold text-gray-300">Pilihan Durasi Klip</label>
-            <div class="flex flex-wrap gap-2" id="durationButtons">
-              <button data-dur="15" onclick="setClipDuration(15)" class="dur-btn px-4 py-2 rounded-xl text-xs font-bold border border-borderDark bg-surfaceLight text-gray-300">15 Detik</button>
-              <button data-dur="30" onclick="setClipDuration(30)" class="dur-btn px-4 py-2 rounded-xl text-xs font-bold border border-neon bg-neon/20 text-white">30 Detik</button>
-              <button data-dur="60" onclick="setClipDuration(60)" class="dur-btn px-4 py-2 rounded-xl text-xs font-bold border border-borderDark bg-surfaceLight text-gray-300">60 Detik</button>
-              <button data-dur="90" onclick="setClipDuration(90)" class="dur-btn px-4 py-2 rounded-xl text-xs font-bold border border-borderDark bg-surfaceLight text-gray-300">90 Detik</button>
-              <button data-dur="180" onclick="setClipDuration(180)" class="dur-btn px-4 py-2 rounded-xl text-xs font-bold border border-borderDark bg-surfaceLight text-gray-300">3 Menit</button>
-              <button data-dur="300" onclick="setClipDuration(300)" class="dur-btn px-4 py-2 rounded-xl text-xs font-bold border border-borderDark bg-surfaceLight text-gray-300">5 Menit</button>
-              <div class="flex items-center gap-2 bg-void border border-borderDark rounded-xl px-3 py-1">
-                <span class="text-[11px] text-gray-400">Custom (dtk):</span>
-                <input id="customDurationInput" type="number" min="5" max="600" value="30" onchange="setClipDuration(parseInt(this.value)||30)" class="w-16 bg-transparent text-xs font-bold focus:outline-none text-white" />
-              </div>
+          <div class="flex flex-wrap gap-2" id="durationButtons">
+            <button data-dur="15" onclick="setClipDuration(15)" class="dur-btn px-4 py-2 rounded-xl text-xs font-bold border border-borderDark bg-surfaceLight text-gray-300">15 Detik</button>
+            <button data-dur="30" onclick="setClipDuration(30)" class="dur-btn px-4 py-2 rounded-xl text-xs font-bold border border-neon bg-neon/20 text-white">30 Detik</button>
+            <button data-dur="60" onclick="setClipDuration(60)" class="dur-btn px-4 py-2 rounded-xl text-xs font-bold border border-borderDark bg-surfaceLight text-gray-300">60 Detik</button>
+            <div class="flex items-center gap-2 bg-void border border-borderDark rounded-xl px-3 py-1">
+              <span class="text-[11px] text-gray-400">Custom (dtk):</span>
+              <input id="customDurationInput" type="number" min="5" max="120" value="30" onchange="setClipDuration(parseInt(this.value)||30)" class="w-16 bg-transparent text-xs font-bold focus:outline-none text-white" />
             </div>
           </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <label class="flex items-center justify-between p-4 rounded-xl bg-surfaceLight border border-borderDark cursor-pointer">
-              <div><div class="text-sm font-semibold">Deteksi Hook Pembuka Kuat</div><div class="text-[11px] text-gray-400">Prioritaskan kalimat pembuka yang memicu rasa penasaran</div></div>
-              <input id="cfgDetectHook" type="checkbox" checked class="w-5 h-5 accent-purple-500" />
-            </label>
-            <label class="flex items-center justify-between p-4 rounded-xl bg-surfaceLight border border-borderDark cursor-pointer">
-              <div><div class="text-sm font-semibold">Deteksi Momen Viral Potensial</div><div class="text-[11px] text-gray-400">Analisis emosi, punchline, dan kalimat bernilai</div></div>
-              <input id="cfgDetectViral" type="checkbox" checked class="w-5 h-5 accent-purple-500" />
-            </label>
-            <label class="flex items-center justify-between p-4 rounded-xl bg-surfaceLight border border-borderDark cursor-pointer">
-              <div><div class="text-sm font-semibold">Silence Removal (Hapus Jeda)</div><div class="text-[11px] text-gray-400">Potong otomatis bagian kosong & "eee/mmm"</div></div>
-              <input id="cfgSilenceRemoval" type="checkbox" checked class="w-5 h-5 accent-purple-500" />
-            </label>
-            <label class="flex items-center justify-between p-4 rounded-xl bg-surfaceLight border border-borderDark cursor-pointer">
-              <div><div class="text-sm font-semibold">Auto Context Merging</div><div class="text-[11px] text-gray-400">Gabungkan potongan yang saling berhubungan</div></div>
-              <input id="cfgContextMerge" type="checkbox" checked class="w-5 h-5 accent-purple-500" />
-            </label>
-          </div>
-
-          <button onclick="saveSettingsAndToast('Pengaturan Auto Clipping disimpan!')" class="px-5 py-2.5 rounded-xl neon-gradient text-white text-sm font-bold shadow-neon">
-            <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Konfigurasi AI
-          </button>
+          <button onclick="showToast('Konfigurasi Auto Clipping disimpan!')" class="px-5 py-2.5 rounded-xl neon-gradient text-white text-sm font-bold shadow-neon">Simpan Konfigurasi</button>
         </div>
       </section>
 
-      <!-- 4. MY VIDEOS -->
+      <!-- 4. MY VIDEOS (LIVE CAPCUT-STYLE STUDIO PREVIEW) -->
       <section id="tab-my-videos" class="tab-content space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-photo-film text-neon"></i> Galeri Video & Klip Saya</h3>
-            <p class="text-xs text-gray-400">Putar preview Canvas real-time, rekam sesuai durasi + audio, salin caption, atau bagikan.</p>
+            <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-photo-film text-neon"></i> Studio Preview & Export Klip</h3>
+            <p class="text-xs text-gray-400">Ganti tema template, filter warna, musik chord, dan voice clarity langsung sambil preview.</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <select id="previewAspectSelect" onchange="changePreviewAspect(this.value)" class="bg-surfaceLight border border-borderDark rounded-xl px-3 py-2 text-xs font-semibold">
-              <option value="9:16">9:16 (TikTok/Reels/Shorts)</option>
+              <option value="9:16">9:16 (Reels/Shorts/TikTok)</option>
               <option value="16:9">16:9 (YouTube)</option>
               <option value="1:1">1:1 (Instagram)</option>
               <option value="4:5">4:5 (IG Feed)</option>
             </select>
-            <button onclick="switchTab('new-project')" class="px-3.5 py-2 rounded-xl neon-gradient text-white text-xs font-bold">
-              <i class="fa-solid fa-plus mr-1"></i> Buat Baru
-            </button>
+            <button onclick="switchTab('templates')" class="px-3.5 py-2 rounded-xl bg-surfaceLight border border-neon/40 text-neon text-xs font-bold"><i class="fa-solid fa-shapes mr-1"></i> Ganti Template</button>
           </div>
         </div>
 
@@ -425,7 +330,6 @@
               <canvas id="previewCanvas" class="w-full h-auto block"></canvas>
             </div>
 
-            <!-- Export Duration & Progress Indicator -->
             <div class="w-full max-w-[320px] mt-3 p-3 rounded-xl bg-void border border-borderDark space-y-2 text-xs">
               <div class="flex items-center justify-between">
                 <span class="text-gray-400">Durasi Rekam Export:</span>
@@ -433,7 +337,7 @@
                   <option value="10">10 detik (Cepat)</option>
                   <option value="15">15 detik</option>
                   <option value="30" selected>30 detik</option>
-                  <option value="60">60 detik (Maks Browser)</option>
+                  <option value="60">60 detik</option>
                 </select>
               </div>
               <div id="recordStatusRow" class="hidden space-y-1">
@@ -448,54 +352,47 @@
             </div>
 
             <div class="flex items-center gap-2 mt-3 flex-wrap justify-center">
-              <button onclick="togglePreviewPlay()" id="btnPlayPause" class="px-4 py-2 rounded-xl neon-gradient text-white text-xs font-bold flex items-center gap-1.5">
-                <i class="fa-solid fa-pause"></i> Jeda Preview
-              </button>
-              <button onclick="downloadActiveCanvasVideo()" id="btnDownloadVideo" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5">
-                <i class="fa-solid fa-download"></i> Download Video
-              </button>
-              <button onclick="stopRecordingEarly()" id="btnStopRecord" class="hidden px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold flex items-center gap-1.5">
-                <i class="fa-solid fa-stop"></i> Simpan Sekarang
-              </button>
+              <button onclick="togglePreviewPlay()" id="btnPlayPause" class="px-4 py-2 rounded-xl neon-gradient text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-pause"></i> Jeda</button>
+              <button onclick="downloadActiveCanvasVideo()" id="btnDownloadVideo" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-download"></i> Download Video</button>
+              <button onclick="stopRecordingEarly()" id="btnStopRecord" class="hidden px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold flex items-center gap-1.5"><i class="fa-solid fa-stop"></i> Simpan</button>
             </div>
           </div>
 
           <div class="lg:col-span-7 space-y-4">
             <div class="flex items-start justify-between gap-2">
               <div>
-                <span id="activeClipBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-neon/20 text-neon border border-neon/40">KLIP AKTIF</span>
-                <h4 id="activeClipTitle" class="text-lg font-bold mt-1">Pilih klip atau klik Generate Video Sekarang</h4>
+                <span id="activeClipTemplateBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-neon/20 text-neon border border-neon/40">TEMPLATE AKTIF</span>
+                <h4 id="activeClipTitle" class="text-lg font-bold mt-1">Pilih klip atau upload video</h4>
               </div>
               <div id="activeClipScore" class="text-right shrink-0">
-                <div class="text-[10px] text-gray-400">Estimasi Engagement</div>
+                <div class="text-[10px] text-gray-400">Skor AI</div>
                 <div class="text-lg font-black text-emerald-400">--/100</div>
               </div>
+            </div>
+
+            <!-- Live Quick Toggles like CapCut Inspector -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-void border border-borderDark cursor-pointer">
+                <input id="fxBeatZoom" type="checkbox" checked class="accent-purple-500" /> <span>Beat Zoom</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-void border border-borderDark cursor-pointer">
+                <input id="fxVignette" type="checkbox" checked class="accent-purple-500" /> <span>Vignette</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-void border border-borderDark cursor-pointer">
+                <input id="fxVoiceBoost" type="checkbox" checked class="accent-purple-500" /> <span>Voice Clarity</span>
+              </label>
+              <label class="flex items-center gap-2 p-2.5 rounded-xl bg-void border border-borderDark cursor-pointer">
+                <input id="fxMixMusic" type="checkbox" checked class="accent-purple-500" /> <span>Musik Latar</span>
+              </label>
             </div>
 
             <div class="p-3.5 rounded-xl bg-void border border-borderDark space-y-2 text-xs">
               <div class="font-bold text-neon flex items-center justify-between">
                 <span>Caption Posting Otomatis</span>
-                <button onclick="copyActiveCaption()" class="px-2.5 py-1 rounded-lg bg-surfaceLight hover:bg-neon/20 text-white">
-                  <i class="fa-regular fa-copy mr-1"></i> Copy Caption
-                </button>
+                <button onclick="copyActiveCaption()" class="px-2.5 py-1 rounded-lg bg-surfaceLight hover:bg-neon/20 text-white"><i class="fa-regular fa-copy mr-1"></i> Copy Caption</button>
               </div>
               <p id="activeClipCaption" class="text-gray-300 leading-relaxed">Belum ada klip terpilih.</p>
               <div id="activeClipHashtags" class="text-indigo-400 font-medium">#AIClipping #KontenKreatif</div>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-              <div class="p-3 rounded-xl bg-surfaceLight border border-borderDark">
-                <div class="text-gray-400 text-[10px]">Rekomendasi Platform</div>
-                <div id="activeClipPlatform" class="font-bold mt-0.5">TikTok, Reels, Shorts</div>
-              </div>
-              <div class="p-3 rounded-xl bg-surfaceLight border border-borderDark">
-                <div class="text-gray-400 text-[10px]">Waktu Publikasi</div>
-                <div id="activeClipBestTime" class="font-bold mt-0.5">19.00 - 21.00 WIB</div>
-              </div>
-              <div class="p-3 rounded-xl bg-surfaceLight border border-borderDark col-span-2 sm:col-span-1">
-                <div class="text-gray-400 text-[10px]">Catatan Transparansi</div>
-                <div class="font-medium text-amber-300/90 mt-0.5 text-[10px]">Viral/views tidak dijamin</div>
-              </div>
             </div>
           </div>
         </div>
@@ -506,178 +403,100 @@
       <!-- 5. AI SUBTITLE -->
       <section id="tab-ai-subtitle" class="tab-content space-y-6">
         <div class="glass-card p-6 space-y-5">
-          <div>
-            <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-closed-captioning text-neon"></i> AI Auto Caption & Subtitle Studio</h3>
-            <p class="text-xs text-gray-400 mt-1">Transkrip otomatis, highlight kata karaoke real-time, terjemahan multi-bahasa, dan kustomisasi tampilan.</p>
-          </div>
-
+          <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-closed-captioning text-neon"></i> AI Auto Caption & Subtitle Studio</h3>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <label class="text-xs font-semibold text-gray-300 block mb-1.5">Bahasa Subtitle</label>
+              <label class="text-xs font-semibold text-gray-300 block mb-1.5">Bahasa</label>
               <select id="subLangSelect" onchange="applySubtitleSettings()" class="w-full bg-void border border-borderDark rounded-xl px-3 py-2.5 text-sm">
-                <option value="id">Bahasa Indonesia</option>
-                <option value="en">Bahasa Inggris</option>
-                <option value="ar">Bahasa Arab (RTL)</option>
-                <option value="other">Bahasa Lainnya</option>
+                <option value="id">Bahasa Indonesia</option><option value="en">Bahasa Inggris</option><option value="ar">Bahasa Arab</option>
               </select>
             </div>
             <div>
-              <label class="text-xs font-semibold text-gray-300 block mb-1.5">Warna Highlight Karaoke</label>
+              <label class="text-xs font-semibold text-gray-300 block mb-1.5">Warna Highlight</label>
               <input id="subColorInput" type="color" value="#FACC15" onchange="applySubtitleSettings()" class="w-full h-10 bg-void border border-borderDark rounded-xl px-2 cursor-pointer" />
             </div>
             <div>
               <label class="text-xs font-semibold text-gray-300 block mb-1.5">Ukuran Teks (<span id="subSizeVal">24</span>px)</label>
-              <input id="subSizeInput" type="range" min="16" max="40" value="24" oninput="document.getElementById('subSizeVal').textContent=this.value; applySubtitleSettings()" class="w-full mt-2" />
+              <input id="subSizeInput" type="range" min="16" max="36" value="24" oninput="document.getElementById('subSizeVal').textContent=this.value; applySubtitleSettings()" class="w-full mt-2" />
             </div>
           </div>
-
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <label class="flex items-center justify-between p-3.5 rounded-xl bg-surfaceLight border border-borderDark cursor-pointer">
-              <span class="text-sm font-medium">Highlight Kata Karaoke Sinkron</span>
-              <input id="subKaraokeToggle" type="checkbox" checked onchange="applySubtitleSettings()" class="w-5 h-5 accent-purple-500" />
-            </label>
-            <label class="flex items-center justify-between p-3.5 rounded-xl bg-surfaceLight border border-borderDark cursor-pointer">
-              <span class="text-sm font-medium">Posisi Bawah (Aktifkan untuk Atas)</span>
-              <input id="subPosToggle" type="checkbox" onchange="applySubtitleSettings()" class="w-5 h-5 accent-purple-500" />
-            </label>
+            <label class="flex items-center justify-between p-3.5 rounded-xl bg-surfaceLight border border-borderDark cursor-pointer"><span class="text-sm font-medium">Highlight Karaoke Sinkron</span><input id="subKaraokeToggle" type="checkbox" checked onchange="applySubtitleSettings()" class="w-5 h-5 accent-purple-500" /></label>
+            <label class="flex items-center justify-between p-3.5 rounded-xl bg-surfaceLight border border-borderDark cursor-pointer"><span class="text-sm font-medium">Posisi Atas (Default: Bawah)</span><input id="subPosToggle" type="checkbox" onchange="applySubtitleSettings()" class="w-5 h-5 accent-purple-500" /></label>
           </div>
-
-          <div>
-            <label class="text-xs font-semibold text-gray-300 block mb-1.5">Editor Transkrip Speech-to-Text (Tersinkron ke Video Preview)</label>
-            <textarea id="subTranscriptEditor" rows="4" oninput="applySubtitleSettings()" class="w-full bg-void border border-borderDark rounded-xl p-3 text-sm focus:outline-none focus:border-neon leading-relaxed">Inilah rahasia membuat konten video pendek yang menarik perhatian dalam tiga detik pertama tanpa perlu skill editing rumit.</textarea>
-          </div>
-
-          <button onclick="saveSettingsAndToast('Subtitle sinkron diperbarui ke Canvas Preview!')" class="px-5 py-2.5 rounded-xl neon-gradient text-white text-sm font-bold shadow-neon">
-            <i class="fa-solid fa-check mr-1.5"></i> Terapkan ke Preview
-          </button>
+          <textarea id="subTranscriptEditor" rows="4" oninput="applySubtitleSettings()" class="w-full bg-void border border-borderDark rounded-xl p-3 text-sm focus:outline-none focus:border-neon leading-relaxed">Inilah rahasia membuat konten video pendek yang menarik perhatian dalam tiga detik pertama tanpa perlu skill editing rumit.</textarea>
         </div>
       </section>
 
       <!-- 6. AI EDITING -->
       <section id="tab-ai-editing" class="tab-content space-y-6">
         <div class="glass-card p-6 space-y-6">
-          <div>
-            <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-sliders text-neon"></i> AI Video Editing Engine</h3>
-            <p class="text-xs text-gray-400 mt-1">Semua proses editing berjalan otomatis: reframing, zoom, tracking, color correction, dan watermark.</p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            <label class="flex items-center justify-between p-3.5 rounded-xl bg-surfaceLight border border-borderDark"><span class="text-xs font-semibold">Smart Scene Detection</span><input type="checkbox" checked class="w-4 h-4 accent-purple-500" /></label>
-            <label class="flex items-center justify-between p-3.5 rounded-xl bg-surfaceLight border border-borderDark"><span class="text-xs font-semibold">Automatic Jump Cut</span><input type="checkbox" checked class="w-4 h-4 accent-purple-500" /></label>
-            <label class="flex items-center justify-between p-3.5 rounded-xl bg-surfaceLight border border-borderDark"><span class="text-xs font-semibold">Smart Zoom In / Out</span><input id="editZoomToggle" type="checkbox" checked class="w-4 h-4 accent-purple-500" /></label>
-            <label class="flex items-center justify-between p-3.5 rounded-xl bg-surfaceLight border border-borderDark"><span class="text-xs font-semibold">Face / Speaker Tracking</span><input type="checkbox" checked class="w-4 h-4 accent-purple-500" /></label>
-            <label class="flex items-center justify-between p-3.5 rounded-xl bg-surfaceLight border border-borderDark"><span class="text-xs font-semibold">Background Blur</span><input type="checkbox" checked class="w-4 h-4 accent-purple-500" /></label>
-            <label class="flex items-center justify-between p-3.5 rounded-xl bg-surfaceLight border border-borderDark"><span class="text-xs font-semibold">Color Correction & Stabilization</span><input type="checkbox" checked class="w-4 h-4 accent-purple-500" /></label>
-          </div>
-
-          <div class="space-y-2">
-            <label class="text-xs font-semibold text-gray-300">Preset Layout Video</label>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="layoutPresets">
-              <button onclick="selectLayoutPreset('Podcast')" class="layout-btn p-3 rounded-xl border border-neon bg-neon/20 text-xs font-bold"><i class="fa-solid fa-microphone-lines block text-lg mb-1 text-neon"></i> Podcast</button>
-              <button onclick="selectLayoutPreset('Gaming Screen')" class="layout-btn p-3 rounded-xl border border-borderDark bg-surfaceLight text-xs font-bold"><i class="fa-solid fa-gamepad block text-lg mb-1 text-indigo-400"></i> Gaming Screen</button>
-              <button onclick="selectLayoutPreset('Interview')" class="layout-btn p-3 rounded-xl border border-borderDark bg-surfaceLight text-xs font-bold"><i class="fa-solid fa-user-group block text-lg mb-1 text-emerald-400"></i> Interview</button>
-              <button onclick="selectLayoutPreset('Tutorial')" class="layout-btn p-3 rounded-xl border border-borderDark bg-surfaceLight text-xs font-bold"><i class="fa-solid fa-chalkboard-user block text-lg mb-1 text-amber-400"></i> Tutorial</button>
-            </div>
-          </div>
-
+          <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-sliders text-neon"></i> AI Video Editing & Color Grading</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label class="text-xs font-semibold text-gray-300 block mb-1.5">Watermark / Nama Brand Custom</label>
+              <label class="text-xs font-semibold text-gray-300 block mb-1.5">Watermark / Brand Anda</label>
               <input id="watermarkTextInput" type="text" value="@AIClippingStudio" oninput="state.watermarkText=this.value" class="w-full bg-void border border-borderDark rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-neon" />
             </div>
-            <div class="flex items-end">
-              <button onclick="saveSettingsAndToast('Pengaturan AI Editing & Watermark aktif!')" class="w-full px-5 py-2.5 rounded-xl neon-gradient text-white text-sm font-bold shadow-neon">
-                Simpan Pengaturan Editing
-              </button>
+            <div>
+              <label class="text-xs font-semibold text-gray-300 block mb-1.5">Intensitas Filter Warna</label>
+              <select id="filterIntensitySelect" onchange="state.filterOverride=this.value" class="w-full bg-void border border-borderDark rounded-xl px-4 py-2.5 text-sm">
+                <option value="template">Ikuti Template Aktif</option>
+                <option value="none">Asli (Tanpa Filter)</option>
+                <option value="contrast(1.18) saturate(1.25)">Vibrant Pop</option>
+                <option value="contrast(1.25) sepia(0.22) saturate(1.15)">Cinematic Warm</option>
+                <option value="grayscale(1) contrast(1.25)">Moody B&W</option>
+              </select>
             </div>
           </div>
+          <button onclick="showToast('Pengaturan editing diterapkan ke preview!')" class="px-5 py-2.5 rounded-xl neon-gradient text-white text-sm font-bold shadow-neon">Simpan Pengaturan</button>
         </div>
       </section>
 
-      <!-- 7. AUDIO LIBRARY -->
+      <!-- 7. AUDIO LIBRARY (CHORD ENGINE + VOICE CLARITY) -->
       <section id="tab-audio-library" class="tab-content space-y-6">
         <div class="glass-card p-6 space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
-              <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-music text-neon"></i> Perpustakaan Backsound & Sound Effect</h3>
-              <p class="text-xs text-gray-400">Audio disintesis langsung menggunakan Web Audio API dan ikut di-mux saat export video.</p>
+              <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-music text-neon"></i> Perpustakaan Musik Chord & Voice FX</h3>
+              <p class="text-xs text-gray-400">Preview progresi chord sintetis yang otomatis ikut di-mix ke video saat export.</p>
             </div>
-            <button onclick="stopSynthAudio()" class="px-3.5 py-2 rounded-xl bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-bold shrink-0">
-              <i class="fa-solid fa-stop mr-1"></i> Stop Audio
-            </button>
+            <button onclick="stopSynthAudio()" class="px-3.5 py-2 rounded-xl bg-red-500/20 text-red-400 border border-red-500/30 text-xs font-bold"><i class="fa-solid fa-stop mr-1"></i> Stop Audio</button>
           </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4 rounded-xl bg-void border border-borderDark">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 rounded-xl bg-void border border-borderDark">
             <div>
-              <label class="text-xs font-semibold text-gray-300 flex justify-between">
-                <span>Volume Backsound</span>
-                <span id="audioVolVal">60%</span>
-              </label>
-              <input id="audioVolSlider" type="range" min="0" max="100" value="60" oninput="document.getElementById('audioVolVal').textContent=this.value+'%'" class="w-full mt-2" />
+              <label class="text-xs font-semibold text-gray-300 flex justify-between"><span>Volume Musik Latar</span><span id="audioVolVal">35%</span></label>
+              <input id="audioVolSlider" type="range" min="0" max="100" value="35" oninput="document.getElementById('audioVolVal').textContent=this.value+'%'" class="w-full mt-2" />
             </div>
-            <label class="flex items-center justify-between cursor-pointer"><span class="text-xs font-semibold">Auto Audio Ducking</span><input type="checkbox" checked class="w-4 h-4 accent-purple-500" /></label>
-            <label class="flex items-center justify-between cursor-pointer"><span class="text-xs font-semibold">Fade In / Fade Out & Voice Boost</span><input type="checkbox" checked class="w-4 h-4 accent-purple-500" /></label>
+            <div class="text-xs text-gray-400 flex items-center">Tip: Volume 25–40% ideal agar suara pembicara tetap jelas.</div>
           </div>
-
           <div id="audioCategoriesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
         </div>
       </section>
 
-      <!-- 8. TEMPLATES -->
+      <!-- 8. TEMPLATES (8 CAPCUT-STYLE PROJECT TEMPLATES) -->
       <section id="tab-templates" class="tab-content space-y-6">
         <div class="glass-card p-6 space-y-5">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <div>
-              <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-shapes text-neon"></i> Template Profesional (Semua Terbuka)</h3>
-              <p class="text-xs text-gray-400">Tidak ada paywall fitur internal — gunakan seluruh template dalam Unlimited Mode.</p>
+              <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-shapes text-neon"></i> 8 Paket Template Proyek ala CapCut</h3>
+              <p class="text-xs text-gray-400">Sekali klik langsung mengubah tema warna, filter, beat zoom, gaya subtitle, dan musik latar.</p>
             </div>
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><i class="fa-solid fa-lock-open mr-1"></i> UNLIMITED UNLOCKED</span>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><i class="fa-solid fa-lock-open mr-1"></i> SEMUA GRATIS</span>
           </div>
-          <div id="templatesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          <div id="templatesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
         </div>
       </section>
 
-      <!-- 9. BATCH GENERATOR -->
-      <section id="tab-batch-generator" class="tab-content space-y-6">
-        <div class="glass-card p-6 space-y-5">
-          <div>
-            <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-layer-group text-neon"></i> Batch Video Generator</h3>
-            <p class="text-xs text-gray-400">Tempel banyak URL (satu per baris) untuk diproses secara paralel dalam antrean otomatis.</p>
-          </div>
-          <textarea id="batchUrlsInput" rows="4" placeholder="https://youtube.com/watch?v=contoh1&#10;https://tiktok.com/@user/video/123&#10;https://instagram.com/reel/abc"
-            class="w-full bg-void border border-borderDark rounded-xl p-3 text-sm focus:outline-none focus:border-neon"></textarea>
-          <button onclick="startBatchProcessing()" class="px-6 py-3 rounded-xl neon-gradient text-white text-sm font-bold shadow-neon">
-            <i class="fa-solid fa-play mr-1.5"></i> Jalankan Antrean Batch
-          </button>
-          <div id="batchQueueList" class="space-y-2.5 pt-2"></div>
-        </div>
-      </section>
-
-      <!-- 10. DOWNLOAD CENTER -->
+      <!-- 9. DOWNLOAD CENTER -->
       <section id="tab-download-center" class="tab-content space-y-6">
         <div class="glass-card p-6 space-y-6">
-          <div>
-            <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-download text-neon"></i> Download Center & Export Settings</h3>
-            <p class="text-xs text-gray-400">Pilih format, resolusi, dan rasio aspek lalu download hasil render langsung dari browser.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-download text-neon"></i> Download Center</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label class="text-xs font-semibold text-gray-300 block mb-1.5">Format Video</label>
               <select id="exportFormatSelect" class="w-full bg-void border border-borderDark rounded-xl px-3 py-2.5 text-sm">
-                <option value="webm">WEBM (Native Browser Export + Audio)</option>
+                <option value="webm">WEBM (Video + Audio Stabil di Browser)</option>
                 <option value="mp4">MP4 (Jika Didukung Browser)</option>
-                <option value="h265">MP4 H.265 (Backend FFmpeg)</option>
-                <option value="mov">MOV (Backend FFmpeg)</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-xs font-semibold text-gray-300 block mb-1.5">Resolusi Output</label>
-              <select id="exportResSelect" class="w-full bg-void border border-borderDark rounded-xl px-3 py-2.5 text-sm">
-                <option value="480p">480p (SD)</option>
-                <option value="720p" selected>720p (HD)</option>
-                <option value="1080p">1080p (Full HD)</option>
-                <option value="2K">2K (Jika Hardware Mendukung)</option>
-                <option value="4K">4K (Jika Hardware Mendukung)</option>
               </select>
             </div>
             <div>
@@ -685,136 +504,81 @@
               <select id="exportRatioSelect" onchange="changePreviewAspect(this.value)" class="w-full bg-void border border-borderDark rounded-xl px-3 py-2.5 text-sm">
                 <option value="9:16">9:16 (TikTok, Reels, Shorts)</option>
                 <option value="16:9">16:9 (YouTube)</option>
-                <option value="1:1">1:1 (Instagram Square)</option>
-                <option value="4:5">4:5 (Instagram Feed)</option>
+                <option value="1:1">1:1 (Instagram)</option>
+                <option value="4:5">4:5 (IG Feed)</option>
               </select>
             </div>
           </div>
-
           <div class="flex flex-wrap gap-3">
             <button onclick="downloadActiveCanvasVideo()" class="px-5 py-3 rounded-xl neon-gradient text-white text-sm font-bold shadow-neon"><i class="fa-solid fa-file-arrow-down mr-1.5"></i> DOWNLOAD VIDEO AKTIF</button>
-            <button onclick="downloadAllSummary()" class="px-5 py-3 rounded-xl bg-surfaceLight border border-borderDark hover:border-neon text-white text-sm font-bold"><i class="fa-solid fa-box-archive mr-1.5"></i> DOWNLOAD SEMUA (RINGKASAN & METADATA)</button>
-            <button onclick="copyActiveCaption()" class="px-5 py-3 rounded-xl bg-surfaceLight border border-borderDark hover:border-neon text-white text-sm font-bold"><i class="fa-regular fa-copy mr-1.5"></i> COPY CAPTION</button>
-            <button onclick="shareActiveClip()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-bold"><i class="fa-solid fa-share-nodes mr-1.5"></i> SHARE TO SOSMED</button>
+            <button onclick="copyActiveCaption()" class="px-5 py-3 rounded-xl bg-surfaceLight border border-borderDark text-white text-sm font-bold"><i class="fa-regular fa-copy mr-1.5"></i> COPY CAPTION</button>
           </div>
         </div>
       </section>
 
-      <!-- 11. PROJECT HISTORY -->
+      <!-- 10. HISTORY -->
       <section id="tab-history" class="tab-content space-y-6">
         <div class="glass-card p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-neon"></i> Riwayat Proyek (Tersimpan Lokal)</h3>
-              <p class="text-xs text-gray-400">Semua metadata proyek tersimpan otomatis di perangkat Anda.</p>
-            </div>
-            <input id="historySearchInput" type="text" oninput="renderHistory()" placeholder="Cari judul proyek..." class="bg-void border border-borderDark rounded-xl px-4 py-2 text-xs focus:outline-none focus:border-neon" />
-          </div>
+          <h3 class="text-xl font-bold flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-neon"></i> Riwayat Proyek</h3>
           <div id="historyList" class="space-y-3"></div>
         </div>
       </section>
 
-      <!-- 12. SETTINGS -->
+      <!-- 11. SETTINGS -->
       <section id="tab-settings" class="tab-content space-y-6">
-        <div class="rounded-2xl p-6 bg-gradient-to-r from-neon/20 via-indigo-600/15 to-surface border border-neon/40 space-y-2">
-          <div class="flex items-center gap-2 text-neon font-black text-base"><i class="fa-solid fa-infinity"></i> UNLIMITED MODE AKTIF</div>
-          <p class="text-xs text-gray-200 leading-relaxed">
-            Platform ini tidak menggunakan sistem kredit, tidak ada token per video, dan seluruh fitur editing serta template terbuka.
-            <span class="text-amber-300">Catatan Transparansi:</span> Export browser terbatas memori RAM perangkat; untuk video panjang atau H.264/H.265 presisi tinggi, sambungkan backend FastAPI + FFmpeg di bawah ini.
-          </p>
-        </div>
-
         <div class="glass-card p-6 space-y-4">
-          <h3 class="font-bold text-base">Integrasi Backend Opsional (Python FastAPI / FFmpeg / Supabase)</h3>
+          <h3 class="font-bold text-base">Integrasi Backend Opsional (FastAPI / FFmpeg / Supabase)</h3>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label class="text-xs text-gray-400 block mb-1">FastAPI Processing Endpoint</label>
-              <input id="apiEndpointInput" type="url" placeholder="https://api.server-anda.com/v1" class="w-full bg-void border border-borderDark rounded-xl px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="text-xs text-gray-400 block mb-1">Supabase Project URL</label>
-              <input id="supabaseUrlInput" type="url" placeholder="https://xyz.supabase.co" class="w-full bg-void border border-borderDark rounded-xl px-3 py-2 text-sm" />
-            </div>
+            <input id="apiEndpointInput" type="url" placeholder="https://api.server-anda.com/v1" class="w-full bg-void border border-borderDark rounded-xl px-3 py-2 text-sm" />
+            <input id="supabaseUrlInput" type="url" placeholder="https://xyz.supabase.co" class="w-full bg-void border border-borderDark rounded-xl px-3 py-2 text-sm" />
           </div>
-          <div class="flex flex-wrap gap-3 pt-2">
-            <button onclick="saveBackendConfig()" class="px-4 py-2 rounded-xl neon-gradient text-white text-xs font-bold">Simpan Pengaturan</button>
-            <button onclick="cleanupTempData()" class="px-4 py-2 rounded-xl bg-red-500/15 text-red-400 border border-red-500/30 text-xs font-bold"><i class="fa-solid fa-broom mr-1"></i> Bersihkan File & Cache Sementara</button>
-          </div>
+          <button onclick="saveBackendConfig()" class="px-4 py-2 rounded-xl neon-gradient text-white text-xs font-bold">Simpan Pengaturan</button>
         </div>
       </section>
 
     </div>
   </main>
 
-  <!-- ONE-CLICK 10-STEP PIPELINE MODAL -->
+  <!-- Pipeline Modal -->
   <div id="pipelineModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
     <div class="glass-card max-w-lg w-full p-6 border-neon/50 shadow-neon-strong space-y-5">
       <div class="text-center space-y-1">
-        <div class="w-12 h-12 mx-auto rounded-2xl neon-gradient flex items-center justify-center shadow-neon animate-pulse">
-          <i class="fa-solid fa-wand-magic-sparkles text-white text-xl"></i>
-        </div>
-        <h3 class="text-lg font-black">AI Sedang Memproses Video...</h3>
-        <p id="pipelineCurrentText" class="text-xs text-neon font-semibold">Menyiapkan pipeline otomatis...</p>
+        <div class="w-12 h-12 mx-auto rounded-2xl neon-gradient flex items-center justify-center shadow-neon animate-pulse"><i class="fa-solid fa-wand-magic-sparkles text-white text-xl"></i></div>
+        <h3 class="text-lg font-black">AI Menerapkan Template & Editing...</h3>
+        <p id="pipelineCurrentText" class="text-xs text-neon font-semibold">Menyiapkan...</p>
       </div>
       <div class="w-full h-2.5 bg-void rounded-full overflow-hidden border border-borderDark">
         <div id="pipelineProgressBar" class="h-full neon-gradient w-0 transition-all duration-300"></div>
       </div>
-      <div id="pipelineStepsList" class="grid grid-cols-1 gap-1.5 max-h-60 overflow-y-auto pr-1 text-xs"></div>
     </div>
   </div>
 
-  <!-- Hidden Local Video Element (tanpa muted agar audio bisa di-mux) -->
   <video id="hiddenSourceVideo" class="hidden" playsinline crossOrigin="anonymous"></video>
 
   <script>
     const NAV_ITEMS = [
       { id: 'dashboard', label: 'Dashboard', icon: 'fa-house' },
-      { id: 'new-project', label: 'New Project', icon: 'fa-circle-plus' },
+      { id: 'new-project', label: 'Upload & AI Review', icon: 'fa-circle-plus' },
+      { id: 'templates', label: 'Template Pro (8)', icon: 'fa-shapes' },
+      { id: 'my-videos', label: 'Studio Preview', icon: 'fa-photo-film' },
       { id: 'auto-clipping', label: 'Auto Clipping', icon: 'fa-scissors' },
-      { id: 'my-videos', label: 'My Videos', icon: 'fa-photo-film' },
       { id: 'ai-subtitle', label: 'AI Subtitle', icon: 'fa-closed-captioning' },
-      { id: 'ai-editing', label: 'AI Editing', icon: 'fa-sliders' },
-      { id: 'audio-library', label: 'Audio Library', icon: 'fa-music' },
-      { id: 'templates', label: 'Templates', icon: 'fa-shapes' },
-      { id: 'batch-generator', label: 'Batch Generator', icon: 'fa-layer-group' },
+      { id: 'ai-editing', label: 'Color & Branding', icon: 'fa-sliders' },
+      { id: 'audio-library', label: 'Musik & Voice FX', icon: 'fa-music' },
       { id: 'download-center', label: 'Download Center', icon: 'fa-download' },
       { id: 'history', label: 'Project History', icon: 'fa-clock-rotate-left' },
       { id: 'settings', label: 'Settings', icon: 'fa-gear' }
     ];
 
-    const AUDIO_CATEGORIES = [
-      { name: 'Motivational', freq: 261.63, desc: 'Energi tinggi & inspiratif', icon: 'fa-fire' },
-      { name: 'Cinematic', freq: 196.00, desc: 'Dramatis & epik layar lebar', icon: 'fa-clapperboard' },
-      { name: 'Emotional', freq: 220.00, desc: 'Menyentuh hati & lembut', icon: 'fa-heart' },
-      { name: 'Inspirational', freq: 293.66, desc: 'Positif & penuh harapan', icon: 'fa-sun' },
-      { name: 'Podcast', freq: 174.61, desc: 'Ambient halus untuk obrolan', icon: 'fa-microphone' },
-      { name: 'Corporate', freq: 329.63, desc: 'Profesional & bisnis modern', icon: 'fa-briefcase' },
-      { name: 'Relaxing', freq: 164.81, desc: 'Tenang, fokus & lo-fi chill', icon: 'fa-spa' },
-      { name: 'Dramatic', freq: 146.83, desc: 'Tegang & membangun klimaks', icon: 'fa-bolt' },
-      { name: 'Comedy', freq: 392.00, desc: 'Ringan, ceria & jenaka', icon: 'fa-face-laugh' },
-      { name: 'Trending Instrumental', freq: 349.23, desc: 'Beat modern siap FYP', icon: 'fa-chart-line' }
-    ];
-
     const TEMPLATES = [
-      { name: 'Viral Reels 9:16', ratio: '9:16', layout: 'Podcast', desc: 'Subtitle besar karaoke di tengah bawah + hook pembuka neon.' },
-      { name: 'YouTube Shorts', ratio: '9:16', layout: 'Tutorial', desc: 'Pacing cepat dengan zoom dinamis dan warna tajam.' },
-      { name: 'Podcast Split-Screen', ratio: '9:16', layout: 'Interview', desc: 'Pembicara di atas, waveform & subtitle aktif di bawah.' },
-      { name: 'Gaming Facecam', ratio: '9:16', layout: 'Gaming Screen', desc: 'Highlight gameplay di bawah dan reaksi facecam di atas.' },
-      { name: 'Tutorial Clean', ratio: '16:9', layout: 'Tutorial', desc: 'Tampilan bersih profesional untuk edukasi & materi.' },
-      { name: 'Corporate Promo', ratio: '1:1', layout: 'Podcast', desc: 'Branding watermark elegan untuk feed Instagram & LinkedIn.' }
-    ];
-
-    const PIPELINE_STEPS = [
-      '1. Import Video Multi-Source',
-      '2. Analisis Konten AI',
-      '3. Deteksi Momen Terbaik & Hook',
-      '4. Pembuatan Klip Otomatis',
-      '5. Auto Editing & Reframing',
-      '6. Pembuatan Subtitle Karaoke Sinkron',
-      '7. Penambahan Backsound & Audio Ducking',
-      '8. Smart Title, Caption & Hashtag',
-      '9. Rendering Video Canvas',
-      '10. Selesai! Video Siap Di-download'
+      { id: 'podcast-neon', name: 'Viral Podcast Neon', ratio: '9:16', filter: 'contrast(1.12) saturate(1.18)', accent: '#A855F7', subColor: '#FACC15', chords: [220, 261.63, 329.63], desc: 'Beat podcast modern, highlight kuning karaoke & aksen ungu neon.' },
+      { id: 'cinematic', name: 'Cinematic Story', ratio: '16:9', filter: 'contrast(1.22) sepia(0.18) saturate(1.12)', accent: '#38BDF8', subColor: '#FFFFFF', chords: [196, 246.94, 293.66], desc: 'Tone hangat sinematik, vignette lembut & musik ambient epik.' },
+      { id: 'motivation', name: 'Motivational Punch', ratio: '9:16', filter: 'contrast(1.28) brightness(0.96) saturate(1.1)', accent: '#F59E0B', subColor: '#FDE047', chords: [261.63, 329.63, 392.00], desc: 'Kontras tegas, beat zoom kuat & teks besar penyemangat.' },
+      { id: 'aesthetic', name: 'Aesthetic Vlog', ratio: '9:16', filter: 'brightness(1.06) sepia(0.14) saturate(1.08)', accent: '#F472B6', subColor: '#FDF2F8', chords: [174.61, 220.00, 261.63], desc: 'Nuansa hangat lembut & musik lo-fi santai.' },
+      { id: 'corporate', name: 'Business / Pro', ratio: '1:1', filter: 'contrast(1.08) brightness(1.04) saturate(1.05)', accent: '#60A5FA', subColor: '#93C5FD', chords: [293.66, 369.99, 440.00], desc: 'Bersih profesional untuk presentasi & konten bisnis.' },
+      { id: 'fyp-energy', name: 'High-Energy FYP', ratio: '9:16', filter: 'contrast(1.2) saturate(1.35)', accent: '#E879F9', subColor: '#4ADE80', chords: [329.63, 392.00, 493.88], desc: 'Warna pop tajam dengan ritme zoom cepat untuk Reels/TikTok.' },
+      { id: 'tutorial', name: 'Tutorial Clean', ratio: '9:16', filter: 'brightness(1.08) contrast(1.06)', accent: '#34D399', subColor: '#FACC15', chords: [246.94, 293.66, 369.99], desc: 'Cerahkan subjek dengan subtitle jelas & mudah dibaca.' },
+      { id: 'dramatic-bw', name: 'Dramatic Quote / Opini', ratio: '9:16', filter: 'grayscale(1) contrast(1.32) brightness(0.92)', accent: '#94A3B8', subColor: '#FACC15', chords: [146.83, 174.61, 220.00], desc: 'Hitam-putih emosional & ambient dramatis untuk refleksi.' }
     ];
 
     let state = {
@@ -822,79 +586,43 @@
       sourcePlatform: 'youtube',
       localFileUrl: null,
       localFileName: null,
+      recommendedTemplateId: 'podcast-neon',
+      activeTemplateId: 'podcast-neon',
+      filterOverride: 'template',
       clipDuration: 30,
       aspectRatio: '9:16',
-      layoutPreset: 'Podcast',
       watermarkText: '@AIClippingStudio',
-      selectedAudio: 'Motivational',
-      apiEndpoint: '',
-      supabaseUrl: '',
-      subtitle: {
-        lang: 'id',
-        color: '#FACC15',
-        size: 24,
-        karaoke: true,
-        topPos: false,
-        text: 'Inilah rahasia membuat konten video pendek yang menarik perhatian dalam tiga detik pertama tanpa perlu skill editing rumit.'
-      },
+      subtitle: { lang: 'id', color: '#FACC15', size: 24, karaoke: true, topPos: false, text: 'Inilah rahasia membuat konten video pendek yang menarik perhatian dalam tiga detik pertama tanpa perlu skill editing rumit.' },
       clips: [],
       activeClipId: null,
       isPlaying: true
     };
 
+    function getActiveTemplate() {
+      return TEMPLATES.find(t => t.id === state.activeTemplateId) || TEMPLATES[0];
+    }
+
     function loadState() {
       try {
-        const saved = localStorage.getItem('ai_clipping_studio_clips_v1');
+        const saved = localStorage.getItem('ai_clipping_pro_clips_v2');
         if (saved) {
           state.clips = JSON.parse(saved);
-          if (state.clips.length > 0) state.activeClipId = state.clips[0].id;
+          if (state.clips.length) state.activeClipId = state.clips[0].id;
         } else {
           state.clips = [{
-            id: 'demo-1',
-            title: '3 Detik Pertama yang Menentukan Retensi Video',
-            source: 'Demo Otomatis',
-            duration: 30,
-            aspectRatio: '9:16',
-            layout: 'Podcast',
-            score: 91,
-            caption: 'Jangan biarkan penonton scroll lewat! Mulailah video dengan hook pertanyaan yang langsung menyentuh masalah audiens Anda.',
-            hashtags: '#TipsKonten #AIClipping #VideoPendek #KreatorIndonesia',
-            platform: 'TikTok, Instagram Reels, YouTube Shorts',
-            bestTime: '19.00 - 21.00 WIB',
-            transcript: state.subtitle.text,
+            id: 'demo-1', title: 'Contoh Klip Pro Template', source: 'Demo', duration: 30,
+            aspectRatio: '9:16', templateId: 'podcast-neon', score: 92,
+            caption: 'Ganti template di menu Template Pro untuk langsung mengubah warna, beat zoom, subtitle, dan musik.',
+            hashtags: '#AIClippingStudio #CapCutStyle #ReelsIndonesia',
             createdAt: new Date().toLocaleString('id-ID')
           }];
           state.activeClipId = 'demo-1';
         }
-        const cfg = JSON.parse(localStorage.getItem('ai_clipping_studio_cfg_v1') || '{}');
-        if (cfg.apiEndpoint) { state.apiEndpoint = cfg.apiEndpoint; document.getElementById('apiEndpointInput').value = cfg.apiEndpoint; }
-        if (cfg.supabaseUrl) { state.supabaseUrl = cfg.supabaseUrl; document.getElementById('supabaseUrlInput').value = cfg.supabaseUrl; }
-        updateBackendBadge();
-      } catch (e) { console.warn('Gagal memuat state', e); }
-    }
-
-    function saveBackendConfig() {
-      state.apiEndpoint = document.getElementById('apiEndpointInput').value.trim();
-      state.supabaseUrl = document.getElementById('supabaseUrlInput').value.trim();
-      localStorage.setItem('ai_clipping_studio_cfg_v1', JSON.stringify({ apiEndpoint: state.apiEndpoint, supabaseUrl: state.supabaseUrl }));
-      updateBackendBadge();
-      showToast('Pengaturan integrasi disimpan!');
-    }
-
-    function updateBackendBadge() {
-      const badge = document.getElementById('backendBadge');
-      if (!badge) return;
-      if (state.apiEndpoint) {
-        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-purple-500/15 text-purple-300 border border-purple-500/40 flex items-center gap-1.5';
-        badge.innerHTML = '<i class="fa-solid fa-server"></i> Backend Terhubung';
-      } else {
-        badge.className = 'px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5';
-        badge.innerHTML = '<i class="fa-solid fa-shield-check"></i> Lokal & Aman (Audio+Durasi Fixed)';
-      }
+      } catch (_) {}
     }
 
     function saveClips() {
-      try { localStorage.setItem('ai_clipping_studio_clips_v1', JSON.stringify(state.clips)); } catch (e) {}
+      try { localStorage.setItem('ai_clipping_pro_clips_v2', JSON.stringify(state.clips)); } catch (_) {}
       updateDashboardStats();
     }
 
@@ -924,34 +652,26 @@
     }
 
     function toggleMobileDrawer() {
-      const sidebar = document.getElementById('sidebar');
-      const overlay = document.getElementById('mobileOverlay');
-      const isHidden = sidebar.classList.contains('-translate-x-full');
-      sidebar.classList.toggle('-translate-x-full', !isHidden);
-      overlay.classList.toggle('hidden', !isHidden);
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('mobileOverlay').classList.toggle('hidden');
     }
 
     function toggleSidebarCollapse() {
-      const sidebar = document.getElementById('sidebar');
-      const icon = document.getElementById('collapseIcon');
-      sidebar.classList.toggle('w-64');
-      sidebar.classList.toggle('w-20');
+      const s = document.getElementById('sidebar');
+      s.classList.toggle('w-64'); s.classList.toggle('w-20');
       document.querySelectorAll('.sidebar-label').forEach(el => el.classList.toggle('hidden'));
-      icon.classList.toggle('fa-chevron-left');
-      icon.classList.toggle('fa-chevron-right');
+      document.getElementById('collapseIcon').classList.toggle('fa-chevron-left');
+      document.getElementById('collapseIcon').classList.toggle('fa-chevron-right');
     }
 
     function showToast(msg, type = 'success') {
       const box = document.getElementById('toastContainer');
       const el = document.createElement('div');
-      const color = type === 'error' ? 'border-red-500/50 text-red-300' : 'border-neon/50 text-white';
-      el.className = `pointer-events-auto glass-card ${color} px-4 py-3 text-xs font-semibold shadow-neon flex items-center gap-2 transition-all`;
+      el.className = `pointer-events-auto glass-card ${type === 'error' ? 'border-red-500/50 text-red-300' : 'border-neon/50 text-white'} px-4 py-3 text-xs font-semibold shadow-neon flex items-center gap-2`;
       el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-exclamation text-red-400' : 'fa-circle-check text-neon'}"></i><span>${msg}</span>`;
       box.appendChild(el);
       setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 3200);
     }
-
-    function saveSettingsAndToast(msg) { showToast(msg); }
 
     function selectSourcePlatform(src) {
       state.sourcePlatform = src;
@@ -965,8 +685,8 @@
 
     function fillSampleUrl() {
       document.getElementById('videoUrlInput').value = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
-      document.getElementById('projectTitleInput').value = 'Strategi Konten Viral 2026 Tanpa Ribet';
-      showToast('Contoh URL & judul dimasukkan.');
+      document.getElementById('projectTitleInput').value = 'Konten Viral 2026';
+      showToast('Contoh URL diisi.');
     }
 
     function handleLocalFileSelect(event) {
@@ -978,277 +698,201 @@
       const vid = document.getElementById('hiddenSourceVideo');
       vid._mediaSourceNode = null;
       vid.src = state.localFileUrl;
+      vid.onloadedmetadata = () => runAiVideoReview(vid, file);
       vid.load();
+
       const info = document.getElementById('uploadedFileInfo');
       info.textContent = `File siap: ${file.name} (${(file.size / (1024 * 1024)).toFixed(1)} MB)`;
       info.classList.remove('hidden');
       if (!document.getElementById('projectTitleInput').value) {
         document.getElementById('projectTitleInput').value = file.name.replace(/\.[^/.]+$/, '');
       }
-      showToast('Video lokal berhasil dimuat!');
+      showToast('Video dimuat! AI sedang me-review...');
+    }
+
+    function runAiVideoReview(vid, file) {
+      const w = vid.videoWidth || 720, h = vid.videoHeight || 1280;
+      const dur = Math.round(vid.duration || 30);
+      const isVertical = h >= w;
+      const recId = isVertical ? (dur <= 35 ? 'fyp-energy' : 'podcast-neon') : 'cinematic';
+      state.recommendedTemplateId = recId;
+      const tpl = TEMPLATES.find(t => t.id === recId);
+
+      document.getElementById('rvRes').textContent = `${w}×${h}`;
+      document.getElementById('rvDur').textContent = `${dur} detik`;
+      document.getElementById('rvOrient').textContent = isVertical ? 'Vertikal (Siap Reels)' : 'Landscape (YouTube)';
+      document.getElementById('rvTpl').textContent = tpl.name;
+      document.getElementById('aiReviewScore').textContent = `Skor Kesiapan: ${w >= 720 ? 94 : 82}/100`;
+      document.getElementById('rvAdvice').textContent = isVertical
+        ? `Video sudah vertikal (${w}×${h}), sangat cocok langsung memakai template "${tpl.name}" dengan Beat Zoom & Voice Clarity aktif.`
+        : `Video berformat landscape (${w}×${h}). Disarankan template "${tpl.name}" untuk YouTube atau auto-crop 9:16 untuk Reels/Shorts.`;
+      document.getElementById('aiReviewPanel').classList.remove('hidden');
+    }
+
+    function applyRecommendedTemplate() {
+      applyTemplateById(state.recommendedTemplateId);
+      switchTab('my-videos');
+    }
+
+    function renderTemplates() {
+      const sel = document.getElementById('quickTemplateSelect');
+      sel.innerHTML = TEMPLATES.map(t => `<option value="${t.id}">${t.name} (${t.ratio})</option>`).join('');
+      document.getElementById('templatesGrid').innerHTML = TEMPLATES.map(t => `
+        <div class="p-4 rounded-xl bg-surfaceLight border ${t.id === state.activeTemplateId ? 'border-neon shadow-neon' : 'border-borderDark'} hover:border-neon/60 transition flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="h-2 rounded-full" style="background: ${t.accent}"></div>
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-void text-neon text-[10px] font-bold">${t.ratio}</span>
+              <span class="text-[10px] text-emerald-400 font-bold">Gratis</span>
+            </div>
+            <h4 class="font-bold text-sm">${t.name}</h4>
+            <p class="text-[11px] text-gray-400 leading-snug">${t.desc}</p>
+          </div>
+          <button onclick="applyTemplateById('${t.id}'); switchTab('my-videos');" class="w-full py-2 rounded-lg neon-gradient text-white text-xs font-bold">Pakai Template</button>
+        </div>
+      `).join('');
+    }
+
+    function applyTemplateById(id) {
+      const tpl = TEMPLATES.find(t => t.id === id);
+      if (!tpl) return;
+      state.activeTemplateId = tpl.id;
+      state.aspectRatio = tpl.ratio;
+      state.subtitle.color = tpl.subColor;
+      document.getElementById('subColorInput').value = tpl.subColor;
+      document.getElementById('previewAspectSelect').value = tpl.ratio;
+      document.getElementById('exportRatioSelect').value = tpl.ratio;
+      document.getElementById('quickTemplateSelect').value = tpl.id;
+      document.getElementById('statActiveTemplate').textContent = tpl.name;
+      document.getElementById('activeClipTemplateBadge').textContent = tpl.name.toUpperCase();
+      resizePreviewCanvas();
+      renderTemplates();
+      showToast(`Template "${tpl.name}" diterapkan (warna + subtitle + musik)!`);
     }
 
     function setClipDuration(sec) {
       state.clipDuration = sec;
       document.getElementById('customDurationInput').value = sec;
       document.querySelectorAll('.dur-btn').forEach(btn => {
-        const active = parseInt(btn.getAttribute('data-dur')) === sec;
-        btn.className = active
+        btn.className = parseInt(btn.getAttribute('data-dur')) === sec
           ? 'dur-btn px-4 py-2 rounded-xl text-xs font-bold border border-neon bg-neon/20 text-white'
           : 'dur-btn px-4 py-2 rounded-xl text-xs font-bold border border-borderDark bg-surfaceLight text-gray-300';
       });
     }
 
-    function selectLayoutPreset(preset) {
-      state.layoutPreset = preset;
-      document.querySelectorAll('.layout-btn').forEach(btn => {
-        const active = btn.textContent.trim() === preset;
-        btn.className = active
-          ? 'layout-btn p-3 rounded-xl border border-neon bg-neon/20 text-xs font-bold'
-          : 'layout-btn p-3 rounded-xl border border-borderDark bg-surfaceLight text-xs font-bold';
-      });
-      showToast(`Layout ${preset} dipilih.`);
-    }
-
-    function openOneClickGenerator() { switchTab('new-project'); }
-
     async function startOneClickPipeline() {
-      const urlVal = document.getElementById('videoUrlInput').value.trim();
       const titleInput = document.getElementById('projectTitleInput').value.trim();
-      const count = parseInt(document.getElementById('clipCountInput').value) || 3;
-      const baseTitle = titleInput || state.localFileName || (urlVal ? 'Klip Otomatis dari Link' : 'Video AI Studio');
-      const sourceLabel = state.localFileName ? 'Upload Lokal' : (urlVal ? state.sourcePlatform.toUpperCase() : 'AI Generator Demo');
-
+      const baseTitle = titleInput || state.localFileName || 'Klip AI Pro';
+      const tpl = getActiveTemplate();
       const modal = document.getElementById('pipelineModal');
-      const listEl = document.getElementById('pipelineStepsList');
       const bar = document.getElementById('pipelineProgressBar');
       const txt = document.getElementById('pipelineCurrentText');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      listEl.innerHTML = PIPELINE_STEPS.map((s, i) => `
-        <div id="pstep-${i}" class="flex items-center gap-2.5 p-2 rounded-lg bg-void/60 border border-borderDark text-gray-400">
-          <i class="fa-regular fa-circle w-4 text-center"></i><span>${s}</span>
-        </div>
-      `).join('');
-      document.getElementById('statRenderStatus').textContent = 'Memproses...';
-
-      for (let i = 0; i < PIPELINE_STEPS.length; i++) {
-        txt.textContent = PIPELINE_STEPS[i];
-        const row = document.getElementById(`pstep-${i}`);
-        row.className = 'flex items-center gap-2.5 p-2 rounded-lg bg-neon/15 border border-neon/40 text-white font-semibold';
-        row.querySelector('i').className = 'fa-solid fa-spinner fa-spin w-4 text-center text-neon';
-        bar.style.width = `${((i + 1) / PIPELINE_STEPS.length) * 100}%`;
-        document.getElementById('statRenderBar').style.width = bar.style.width;
-        await new Promise(r => setTimeout(r, 340));
-        row.className = 'flex items-center gap-2.5 p-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300';
-        row.querySelector('i').className = 'fa-solid fa-circle-check w-4 text-center text-emerald-400';
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      const steps = ['Menganalisis video...', 'Memasang color grading ' + tpl.name + '...', 'Menyelaraskan beat zoom & musik chord...', 'Merangkai subtitle karaoke...', 'Selesai!'];
+      for (let i = 0; i < steps.length; i++) {
+        txt.textContent = steps[i];
+        bar.style.width = `${((i + 1) / steps.length) * 100}%`;
+        await new Promise(r => setTimeout(r, 320));
       }
-
-      const newClips = [];
-      for (let k = 1; k <= count; k++) {
-        newClips.push({
-          id: 'clip-' + Date.now() + '-' + k,
-          title: `${baseTitle} — Momen #${k}`,
-          source: sourceLabel,
-          duration: state.clipDuration,
-          aspectRatio: state.aspectRatio,
-          layout: state.layoutPreset,
-          score: 78 + Math.floor(Math.random() * 19),
-          caption: `Bagian paling menarik dari "${baseTitle}"! Simak poin penting ke-${k} yang langsung bisa dipraktikkan hari ini.`,
-          hashtags: '#AIClippingStudio #KontenViral #ReelsIndonesia #TikTokTips #Shorts',
-          platform: 'TikTok, Instagram Reels, YouTube Shorts',
-          bestTime: k % 2 === 0 ? '12.00 - 13.30 WIB' : '19.00 - 21.00 WIB',
-          transcript: state.subtitle.text,
-          createdAt: new Date().toLocaleString('id-ID')
-        });
-      }
-
-      state.clips = [...newClips, ...state.clips];
-      state.activeClipId = newClips[0].id;
+      const newClip = {
+        id: 'clip-' + Date.now(), title: `${baseTitle} (${tpl.name})`,
+        source: state.localFileName ? 'Upload Lokal' : state.sourcePlatform.toUpperCase(),
+        duration: state.clipDuration, aspectRatio: state.aspectRatio, templateId: tpl.id,
+        score: 88 + Math.floor(Math.random() * 10),
+        caption: `Diedit otomatis dengan template ${tpl.name}! Siap di-upload ke media sosial.`,
+        hashtags: '#AIClippingStudio #TemplatePro #ReelsIndonesia #TikTokTips',
+        createdAt: new Date().toLocaleString('id-ID')
+      };
+      state.clips = [newClip, ...state.clips];
+      state.activeClipId = newClip.id;
       saveClips();
-      document.getElementById('statRenderStatus').textContent = 'Selesai (Siap)';
-      setTimeout(() => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
-        switchTab('my-videos');
-        showToast(`${count} klip berhasil dibuat dan siap diunduh!`);
-      }, 400);
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      switchTab('my-videos');
+      showToast('Klip siap dengan template ' + tpl.name + '!');
     }
 
-    let audioCtx = null;
-    let activeOsc = null;
-
+    // Audio Preview (Chord Synthesizer)
+    let previewAudioCtx = null;
     function renderAudioLibrary() {
-      document.getElementById('audioCategoriesGrid').innerHTML = AUDIO_CATEGORIES.map(cat => `
-        <div class="p-4 rounded-xl bg-surfaceLight border border-borderDark hover:border-neon/50 transition flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-neon/15 text-neon flex items-center justify-center shrink-0"><i class="fa-solid ${cat.icon}"></i></div>
-            <div class="truncate">
-              <div class="text-sm font-bold truncate">${cat.name}</div>
-              <div class="text-[11px] text-gray-400 truncate">${cat.desc}</div>
-            </div>
+      document.getElementById('audioCategoriesGrid').innerHTML = TEMPLATES.map(t => `
+        <div class="p-4 rounded-xl bg-surfaceLight border border-borderDark flex items-center justify-between gap-3">
+          <div class="truncate">
+            <div class="text-sm font-bold truncate">${t.name}</div>
+            <div class="text-[11px] text-gray-400">Chord preset siap pakai</div>
           </div>
-          <button onclick="playSynthAudio('${cat.name}', ${cat.freq})" class="px-3 py-1.5 rounded-lg neon-gradient text-white text-xs font-bold shrink-0"><i class="fa-solid fa-play"></i></button>
+          <button onclick="playChordPreview('${t.id}')" class="px-3 py-1.5 rounded-lg neon-gradient text-white text-xs font-bold"><i class="fa-solid fa-play"></i></button>
         </div>
       `).join('');
     }
 
-    function playSynthAudio(name, baseFreq) {
+    function playChordPreview(tplId) {
       stopSynthAudio(true);
-      state.selectedAudio = name;
+      const tpl = TEMPLATES.find(t => t.id === tplId) || TEMPLATES[0];
       try {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const gain = audioCtx.createGain();
-        const vol = (parseInt(document.getElementById('audioVolSlider').value) || 50) / 300;
-        gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(vol, audioCtx.currentTime + 0.4);
-        gain.connect(audioCtx.destination);
-        const osc = audioCtx.createOscillator();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
-        osc.frequency.linearRampToValueAtTime(baseFreq * 1.25, audioCtx.currentTime + 1.5);
-        osc.frequency.linearRampToValueAtTime(baseFreq, audioCtx.currentTime + 3.0);
-        osc.connect(gain);
-        osc.start();
-        activeOsc = osc;
-        showToast(`Memutar preview audio: ${name}`);
-        setTimeout(() => stopSynthAudio(true), 3500);
-      } catch (e) { showToast('Audio preview tidak didukung browser ini.', 'error'); }
+        previewAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const master = previewAudioCtx.createGain();
+        master.gain.value = (parseInt(document.getElementById('audioVolSlider').value) || 35) / 400;
+        master.connect(previewAudioCtx.destination);
+        tpl.chords.forEach(freq => {
+          const osc = previewAudioCtx.createOscillator();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          osc.connect(master);
+          osc.start();
+          osc.stop(previewAudioCtx.currentTime + 2.8);
+        });
+        showToast(`Preview musik chord: ${tpl.name}`);
+      } catch (_) {}
     }
 
     function stopSynthAudio(silent = false) {
-      try {
-        if (activeOsc) { activeOsc.stop(); activeOsc = null; }
-        if (audioCtx) { audioCtx.close(); audioCtx = null; }
-        if (!silent) showToast('Audio dihentikan.');
-      } catch (e) {}
-    }
-
-    function renderTemplates() {
-      document.getElementById('templatesGrid').innerHTML = TEMPLATES.map(t => `
-        <div class="p-5 rounded-xl bg-surfaceLight border border-borderDark hover:border-neon/50 transition space-y-3 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between mb-2">
-              <span class="px-2 py-0.5 rounded-md bg-neon/20 text-neon text-[10px] font-bold">${t.ratio}</span>
-              <span class="text-[10px] text-emerald-400 font-semibold"><i class="fa-solid fa-lock-open"></i> Gratis</span>
-            </div>
-            <h4 class="font-bold text-sm">${t.name}</h4>
-            <p class="text-xs text-gray-400 mt-1">${t.desc}</p>
-          </div>
-          <button onclick="applyTemplate('${t.ratio}', '${t.layout}', '${t.name}')" class="w-full py-2 rounded-lg neon-gradient text-white text-xs font-bold">Gunakan Template</button>
-        </div>
-      `).join('');
-    }
-
-    function applyTemplate(ratio, layout, name) {
-      state.aspectRatio = ratio;
-      state.layoutPreset = layout;
-      document.getElementById('previewAspectSelect').value = ratio;
-      document.getElementById('exportRatioSelect').value = ratio;
-      resizePreviewCanvas();
-      showToast(`Template "${name}" diterapkan!`);
+      try { if (previewAudioCtx) { previewAudioCtx.close(); previewAudioCtx = null; } } catch (_) {}
+      if (!silent) showToast('Audio dihentikan.');
     }
 
     function renderMyVideos() {
-      const grid = document.getElementById('myVideosGrid');
       const active = state.clips.find(c => c.id === state.activeClipId) || state.clips[0];
       if (active) {
         document.getElementById('activeClipTitle').textContent = active.title;
-        document.getElementById('activeClipScore').innerHTML = `<div class="text-[10px] text-gray-400">Estimasi Engagement</div><div class="text-lg font-black text-emerald-400">${active.score}/100</div>`;
+        document.getElementById('activeClipScore').innerHTML = `<div class="text-[10px] text-gray-400">Skor AI</div><div class="text-lg font-black text-emerald-400">${active.score}/100</div>`;
         document.getElementById('activeClipCaption').textContent = active.caption;
         document.getElementById('activeClipHashtags').textContent = active.hashtags;
-        document.getElementById('activeClipPlatform').textContent = active.platform;
-        document.getElementById('activeClipBestTime').textContent = active.bestTime;
       }
-      grid.innerHTML = state.clips.map(c => `
-        <div class="glass-card p-4 space-y-3 border ${c.id === state.activeClipId ? 'border-neon' : 'border-borderDark'}">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span class="text-[10px] font-bold text-neon">${c.source} • ${c.duration}s • ${c.aspectRatio}</span>
-              <h4 class="text-sm font-bold leading-snug mt-0.5">${c.title}</h4>
-            </div>
-            <span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-400 text-xs font-bold shrink-0">${c.score}</span>
-          </div>
-          <p class="text-[11px] text-gray-400 line-clamp-2">${c.caption}</p>
-          <div class="flex items-center gap-2 pt-1">
-            <button onclick="selectActiveClip('${c.id}')" class="flex-1 py-1.5 rounded-lg neon-gradient text-white text-xs font-bold"><i class="fa-solid fa-play mr-1"></i> Preview</button>
-            <button onclick="deleteClip('${c.id}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 text-red-400 hover:bg-red-500/25 text-xs"><i class="fa-solid fa-trash"></i></button>
+      document.getElementById('myVideosGrid').innerHTML = state.clips.map(c => `
+        <div class="glass-card p-4 space-y-2 border ${c.id === state.activeClipId ? 'border-neon' : 'border-borderDark'}">
+          <div class="text-[10px] font-bold text-neon">${c.source} • ${c.duration}s • ${c.aspectRatio}</div>
+          <h4 class="text-sm font-bold leading-snug">${c.title}</h4>
+          <div class="flex gap-2 pt-1">
+            <button onclick="state.activeClipId='${c.id}'; renderMyVideos(); showToast('Klip aktif dipilih');" class="flex-1 py-1.5 rounded-lg neon-gradient text-white text-xs font-bold">Preview</button>
+            <button onclick="state.clips=state.clips.filter(x=>x.id!=='${c.id}'); saveClips(); renderMyVideos();" class="px-2.5 py-1.5 rounded-lg bg-red-500/15 text-red-400 text-xs"><i class="fa-solid fa-trash"></i></button>
           </div>
         </div>
       `).join('');
-    }
-
-    function selectActiveClip(id) {
-      state.activeClipId = id;
-      renderMyVideos();
-      resizePreviewCanvas();
-      showToast('Klip aktif dimuat di player preview.');
-    }
-
-    function deleteClip(id) {
-      state.clips = state.clips.filter(c => c.id !== id);
-      if (state.activeClipId === id) state.activeClipId = state.clips[0]?.id || null;
-      saveClips();
-      renderMyVideos();
-      showToast('Klip dihapus.');
     }
 
     function updateDashboardStats() {
       document.getElementById('statTotalVideos').textContent = new Set(state.clips.map(c => c.source)).size || state.clips.length;
       document.getElementById('statTotalClips').textContent = state.clips.length;
-      const bytes = (localStorage.getItem('ai_clipping_studio_clips_v1') || '').length;
+      const bytes = (localStorage.getItem('ai_clipping_pro_clips_v2') || '').length;
       document.getElementById('statStorageUsed').textContent = (bytes / 1024).toFixed(1) + ' KB';
-      const recent = document.getElementById('dashboardRecentList');
-      if (state.clips.length === 0) {
-        recent.innerHTML = `<div class="text-xs text-gray-400 py-4 text-center">Belum ada proyek. Klik "Generate Video Sekarang" untuk memulai.</div>`;
-        return;
-      }
-      recent.innerHTML = state.clips.slice(0, 4).map(c => `
+      document.getElementById('dashboardRecentList').innerHTML = state.clips.slice(0, 4).map(c => `
         <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-surfaceLight border border-borderDark">
-          <div class="min-w-0">
-            <div class="text-sm font-semibold truncate">${c.title}</div>
-            <div class="text-[11px] text-gray-400">${c.source} • ${c.duration}s • ${c.createdAt}</div>
-          </div>
-          <button onclick="selectActiveClip('${c.id}'); switchTab('my-videos');" class="px-3 py-1.5 rounded-lg bg-neon/20 text-neon text-xs font-bold shrink-0">Buka</button>
+          <div class="min-w-0"><div class="text-sm font-semibold truncate">${c.title}</div><div class="text-[11px] text-gray-400">${c.source} • ${c.duration}s</div></div>
+          <button onclick="state.activeClipId='${c.id}'; switchTab('my-videos');" class="px-3 py-1.5 rounded-lg bg-neon/20 text-neon text-xs font-bold">Buka</button>
         </div>
       `).join('');
     }
 
     function renderHistory() {
-      const q = (document.getElementById('historySearchInput').value || '').toLowerCase();
-      const filtered = state.clips.filter(c => c.title.toLowerCase().includes(q) || c.source.toLowerCase().includes(q));
-      const el = document.getElementById('historyList');
-      if (filtered.length === 0) { el.innerHTML = `<div class="text-xs text-gray-400 text-center py-6">Tidak ada proyek ditemukan.</div>`; return; }
-      el.innerHTML = filtered.map(c => `
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-surfaceLight border border-borderDark">
-          <div>
-            <div class="text-sm font-bold">${c.title}</div>
-            <div class="text-[11px] text-gray-400">${c.source} • ${c.duration} detik • ${c.aspectRatio} • ${c.createdAt}</div>
-          </div>
-          <button onclick="selectActiveClip('${c.id}'); switchTab('my-videos');" class="px-3.5 py-1.5 rounded-lg neon-gradient text-white text-xs font-bold shrink-0">Edit / Preview</button>
+      document.getElementById('historyList').innerHTML = state.clips.map(c => `
+        <div class="flex justify-between items-center p-4 rounded-xl bg-surfaceLight border border-borderDark">
+          <div><div class="text-sm font-bold">${c.title}</div><div class="text-[11px] text-gray-400">${c.source} • ${c.createdAt}</div></div>
+          <button onclick="state.activeClipId='${c.id}'; switchTab('my-videos');" class="px-3.5 py-1.5 rounded-lg neon-gradient text-white text-xs font-bold">Buka</button>
         </div>
       `).join('');
     }
 
-    async function startBatchProcessing() {
-      const lines = document.getElementById('batchUrlsInput').value.split('\n').map(l => l.trim()).filter(Boolean);
-      if (lines.length === 0) { showToast('Masukkan minimal satu URL terlebih dahulu.', 'error'); return; }
-      const list = document.getElementById('batchQueueList');
-      list.innerHTML = lines.map((u, i) => `<div id="bq-${i}" class="p-3 rounded-xl bg-void border border-borderDark flex items-center justify-between text-xs gap-2"><span class="truncate text-gray-300">${u}</span><span class="font-bold text-amber-400 shrink-0">Menunggu...</span></div>`).join('');
-      for (let i = 0; i < lines.length; i++) {
-        const row = document.getElementById(`bq-${i}`);
-        row.querySelector('span:last-child').textContent = 'Memproses...';
-        row.querySelector('span:last-child').className = 'font-bold text-neon shrink-0';
-        await new Promise(r => setTimeout(r, 600));
-        row.querySelector('span:last-child').textContent = 'Selesai ✓';
-        row.querySelector('span:last-child').className = 'font-bold text-emerald-400 shrink-0';
-      }
-      showToast(`${lines.length} antrean video selesai diproses!`);
-    }
-
     function applySubtitleSettings() {
-      state.subtitle.lang = document.getElementById('subLangSelect').value;
       state.subtitle.color = document.getElementById('subColorInput').value;
       state.subtitle.size = parseInt(document.getElementById('subSizeInput').value) || 24;
       state.subtitle.karaoke = document.getElementById('subKaraokeToggle').checked;
@@ -1267,77 +911,78 @@
       if (state.aspectRatio === '16:9') { w = 640; h = 360; }
       else if (state.aspectRatio === '1:1') { w = 480; h = 480; }
       else if (state.aspectRatio === '4:5') { w = 400; h = 500; }
-      canvas.width = w;
-      canvas.height = h;
+      canvas.width = w; canvas.height = h;
     }
 
     function drawCanvasFrame() {
-      if (!ctx) return;
       const w = canvas.width, h = canvas.height;
       const vid = document.getElementById('hiddenSourceVideo');
+      const tpl = getActiveTemplate();
+      const activeFilter = state.filterOverride === 'template' ? tpl.filter : state.filterOverride;
+      const beatZoom = document.getElementById('fxBeatZoom')?.checked;
+      const useVignette = document.getElementById('fxVignette')?.checked;
+      const zoomScale = beatZoom ? 1 + (Math.sin(animFrame * 0.08) * 0.5 + 0.5) * 0.045 : 1;
+
+      ctx.save();
+      ctx.filter = activeFilter || 'none';
+      ctx.translate(w / 2, h / 2);
+      ctx.scale(zoomScale, zoomScale);
+      ctx.translate(-w / 2, -h / 2);
 
       if (state.localFileUrl && vid.readyState >= 2) {
         if (state.isPlaying && vid.paused) vid.play().catch(() => {});
         if (!state.isPlaying && !vid.paused) vid.pause();
-        const vRatio = vid.videoWidth / vid.videoHeight;
-        const cRatio = w / h;
+        const vRatio = vid.videoWidth / vid.videoHeight, cRatio = w / h;
         let dw = w, dh = h, dx = 0, dy = 0;
         if (vRatio > cRatio) { dw = h * vRatio; dx = -(dw - w) / 2; }
         else { dh = w / vRatio; dy = -(dh - h) / 2; }
         ctx.drawImage(vid, dx, dy, dw, dh);
-        ctx.fillStyle = 'rgba(7,7,13,0.35)';
-        ctx.fillRect(0, 0, w, h);
       } else {
         const grad = ctx.createLinearGradient(0, 0, w, h);
-        grad.addColorStop(0, '#0B0617');
-        grad.addColorStop(0.5, '#1D1038');
-        grad.addColorStop(1, '#090913');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
-        const ox = w / 2 + Math.sin(animFrame * 0.02) * (w * 0.25);
-        const oy = h * 0.38 + Math.cos(animFrame * 0.015) * 28;
-        const orb = ctx.createRadialGradient(ox, oy, 10, ox, oy, w * 0.45);
-        orb.addColorStop(0, 'rgba(168,85,247,0.45)');
-        orb.addColorStop(1, 'rgba(168,85,247,0)');
-        ctx.fillStyle = orb;
-        ctx.fillRect(0, 0, w, h);
-        const bars = 24, barW = (w * 0.7) / bars, startX = w * 0.15, centerY = h * 0.42;
+        grad.addColorStop(0, '#0B0617'); grad.addColorStop(0.5, '#1D1038'); grad.addColorStop(1, '#090913');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+        const bars = 24, barW = (w * 0.7) / bars, startX = w * 0.15, centerY = h * 0.44;
         for (let i = 0; i < bars; i++) {
-          const amp = (Math.sin(animFrame * 0.09 + i * 0.55) * 0.5 + 0.5) * 52 + 10;
-          ctx.fillStyle = i % 2 === 0 ? '#A855F7' : '#6366F1';
-          ctx.beginPath();
-          ctx.roundRect(startX + i * barW + 2, centerY - amp / 2, barW - 4, amp, 4);
-          ctx.fill();
+          const amp = (Math.sin(animFrame * 0.1 + i * 0.55) * 0.5 + 0.5) * 58 + 10;
+          ctx.fillStyle = i % 2 === 0 ? tpl.accent : '#6366F1';
+          ctx.beginPath(); ctx.roundRect(startX + i * barW + 2, centerY - amp / 2, barW - 4, amp, 4); ctx.fill();
         }
       }
+      ctx.restore();
 
-      ctx.fillStyle = 'rgba(0,0,0,0.45)';
-      ctx.beginPath();
-      ctx.roundRect(14, 14, 155, 26, 8);
-      ctx.fill();
-      ctx.fillStyle = '#E2E8F0';
-      ctx.font = 'bold 11px Inter, sans-serif';
-      ctx.textAlign = 'left';
+      if (useVignette) {
+        const vig = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.72);
+        vig.addColorStop(0, 'rgba(0,0,0,0)'); vig.addColorStop(1, 'rgba(0,0,0,0.48)');
+        ctx.fillStyle = vig; ctx.fillRect(0, 0, w, h);
+      }
+
+      // Opening flash transition
+      if (animFrame < 14) {
+        ctx.fillStyle = `rgba(255,255,255,${(1 - animFrame / 14) * 0.35})`;
+        ctx.fillRect(0, 0, w, h);
+      }
+
+      // Accent top bar & watermark
+      ctx.fillStyle = tpl.accent;
+      ctx.fillRect(0, 0, w, 4);
+      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      ctx.beginPath(); ctx.roundRect(14, 14, 165, 26, 8); ctx.fill();
+      ctx.fillStyle = '#F8FAFC'; ctx.font = 'bold 11px Inter, sans-serif'; ctx.textAlign = 'left';
       ctx.fillText(state.watermarkText || '@AIClippingStudio', 24, 31);
 
-      const words = (state.subtitle.text || 'AI Clipping Studio Unlimited').split(/\s+/).filter(Boolean);
+      // Karaoke subtitle
+      const words = (state.subtitle.text || 'AI Clipping Studio').split(/\s+/).filter(Boolean);
       const activeIdx = Math.floor(animFrame / 16) % Math.max(words.length, 1);
-      const chunkSize = 5;
-      const chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
+      const chunkSize = 5, chunkStart = Math.floor(activeIdx / chunkSize) * chunkSize;
       const visibleWords = words.slice(chunkStart, chunkStart + chunkSize);
       const subY = state.subtitle.topPos ? h * 0.2 : h * 0.78;
-      ctx.font = `800 ${Math.min(state.subtitle.size, 26)}px Inter, sans-serif`;
+      ctx.font = `800 ${Math.min(state.subtitle.size, 25)}px Inter, sans-serif`;
       const line = visibleWords.join(' ');
-      ctx.fillStyle = 'rgba(7,7,13,0.68)';
-      ctx.beginPath();
-      ctx.roundRect(w * 0.07, subY - 30, w * 0.86, 52, 12);
-      ctx.fill();
-      let totalWidth = ctx.measureText(line).width;
-      let cursorX = (w - totalWidth) / 2;
-      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(7,7,13,0.72)';
+      ctx.beginPath(); ctx.roundRect(w * 0.06, subY - 30, w * 0.88, 52, 12); ctx.fill();
+      let cursorX = (w - ctx.measureText(line).width) / 2;
       visibleWords.forEach((word, i) => {
-        const isCurrent = state.subtitle.karaoke && (chunkStart + i === activeIdx);
-        ctx.fillStyle = isCurrent ? state.subtitle.color : '#FFFFFF';
+        ctx.fillStyle = (state.subtitle.karaoke && chunkStart + i === activeIdx) ? state.subtitle.color : '#FFFFFF';
         ctx.fillText(word, cursorX, subY + 4);
         cursorX += ctx.measureText(word + ' ').width;
       });
@@ -1348,28 +993,16 @@
 
     function togglePreviewPlay() {
       state.isPlaying = !state.isPlaying;
-      document.getElementById('btnPlayPause').innerHTML = state.isPlaying
-        ? '<i class="fa-solid fa-pause"></i> Jeda Preview'
-        : '<i class="fa-solid fa-play"></i> Putar Preview';
+      document.getElementById('btnPlayPause').innerHTML = state.isPlaying ? '<i class="fa-solid fa-pause"></i> Jeda' : '<i class="fa-solid fa-play"></i> Putar';
     }
 
-    // Export Recorder State (Durasi Dinamis + Audio Muxing)
-    let activeRecorder = null;
-    let recordInterval = null;
-    let recordTimeout = null;
-    let exportAudioCtx = null;
+    // Export Video + Voice Clarity + Chord Music
+    let activeRecorder = null, recordInterval = null, recordTimeout = null, exportAudioCtx = null;
 
-    function stopRecordingEarly() {
-      if (activeRecorder && activeRecorder.state !== 'inactive') {
-        activeRecorder.stop();
-      }
-    }
+    function stopRecordingEarly() { if (activeRecorder && activeRecorder.state !== 'inactive') activeRecorder.stop(); }
 
-    function cleanupExportTimers() {
-      clearInterval(recordInterval);
-      clearTimeout(recordTimeout);
-      recordInterval = null;
-      recordTimeout = null;
+    function cleanupExport() {
+      clearInterval(recordInterval); clearTimeout(recordTimeout);
       document.getElementById('btnStopRecord').classList.add('hidden');
       document.getElementById('btnDownloadVideo').disabled = false;
       document.getElementById('recordStatusRow').classList.add('hidden');
@@ -1377,151 +1010,98 @@
     }
 
     async function downloadActiveCanvasVideo() {
-      if (!canvas.captureStream || !window.MediaRecorder) {
-        showToast('Browser tidak mendukung export video MediaRecorder.', 'error');
-        return;
-      }
-      if (activeRecorder && activeRecorder.state !== 'inactive') {
-        showToast('Proses perekaman sedang berjalan.', 'error');
-        return;
-      }
-
+      if (!canvas.captureStream || !window.MediaRecorder) { showToast('Browser tidak mendukung export video.', 'error'); return; }
       const targetSec = Math.min(Math.max(parseInt(document.getElementById('exportDurationSelect')?.value) || 30, 5), 60);
       const vid = document.getElementById('hiddenSourceVideo');
-      const hasLocalVideo = Boolean(state.localFileUrl && vid.readyState >= 2);
-      const combinedTracks = [...canvas.captureStream(30).getVideoTracks()];
+      const hasLocal = Boolean(state.localFileUrl && vid.readyState >= 2);
+      const tpl = getActiveTemplate();
+      const tracks = [...canvas.captureStream(30).getVideoTracks()];
 
       try {
         exportAudioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const dest = exportAudioCtx.createMediaStreamDestination();
-        const vol = Math.max(0.02, (parseInt(document.getElementById('audioVolSlider')?.value) || 60) / 100);
+        const mixMusic = document.getElementById('fxMixMusic')?.checked;
+        const voiceBoost = document.getElementById('fxVoiceBoost')?.checked;
+        const musicVol = (parseInt(document.getElementById('audioVolSlider')?.value) || 35) / 500;
 
-        if (hasLocalVideo) {
-          vid.muted = false;
-          vid.volume = 1;
-          if (!vid._mediaSourceNode) {
-            vid._mediaSourceNode = exportAudioCtx.createMediaElementSource(vid);
+        if (hasLocal) {
+          vid.muted = false; vid.volume = 1;
+          if (!vid._mediaSourceNode) vid._mediaSourceNode = exportAudioCtx.createMediaElementSource(vid);
+          let node = vid._mediaSourceNode;
+          if (voiceBoost) {
+            const comp = exportAudioCtx.createDynamicsCompressor();
+            node.connect(comp); node = comp;
           }
-          vid._mediaSourceNode.connect(dest);
-          vid._mediaSourceNode.connect(exportAudioCtx.destination);
+          node.connect(dest);
+          node.connect(exportAudioCtx.destination);
           vid.currentTime = 0;
           await vid.play().catch(() => {});
-        } else {
-          const osc = exportAudioCtx.createOscillator();
-          const gain = exportAudioCtx.createGain();
-          const cat = AUDIO_CATEGORIES.find(a => a.name === state.selectedAudio) || AUDIO_CATEGORIES[0];
-          osc.type = 'triangle';
-          osc.frequency.value = cat.freq;
-          gain.gain.value = 0.05 * vol;
-          osc.connect(gain);
-          gain.connect(dest);
-          osc.start();
         }
-        dest.stream.getAudioTracks().forEach(t => combinedTracks.push(t));
-      } catch (err) {
-        console.warn('Audio muxing fallback:', err);
-      }
+        if (mixMusic || !hasLocal) {
+          const mg = exportAudioCtx.createGain();
+          mg.gain.value = hasLocal ? musicVol * 0.45 : musicVol;
+          mg.connect(dest);
+          tpl.chords.forEach(freq => {
+            const osc = exportAudioCtx.createOscillator();
+            osc.type = 'triangle'; osc.frequency.value = freq;
+            osc.connect(mg); osc.start();
+          });
+        }
+        dest.stream.getAudioTracks().forEach(t => tracks.push(t));
+      } catch (err) { console.warn('Audio mux:', err); }
 
-      const formatPref = document.getElementById('exportFormatSelect')?.value || 'webm';
-      const mimeCandidates = formatPref === 'mp4'
-        ? ['video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm']
-        : ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
-      const mimeType = mimeCandidates.find(m => MediaRecorder.isTypeSupported(m)) || '';
-
+      const mimeType = ['video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'].find(m => MediaRecorder.isTypeSupported(m)) || '';
       const chunks = [];
-      const recorder = mimeType ? new MediaRecorder(new MediaStream(combinedTracks), { mimeType }) : new MediaRecorder(new MediaStream(combinedTracks));
-      activeRecorder = recorder;
-      state.isPlaying = true;
+      const recorder = mimeType ? new MediaRecorder(new MediaStream(tracks), { mimeType }) : new MediaRecorder(new MediaStream(tracks));
+      activeRecorder = recorder; animFrame = 0; state.isPlaying = true;
 
       document.getElementById('btnDownloadVideo').disabled = true;
       document.getElementById('btnStopRecord').classList.remove('hidden');
       document.getElementById('recordStatusRow').classList.remove('hidden');
-      document.getElementById('recordStatusText').textContent = hasLocalVideo ? 'Merekam video lokal + audio...' : 'Merekam preview + backsound...';
-
       let elapsed = 0;
       document.getElementById('recordTimerText').textContent = `0s / ${targetSec}s`;
-      document.getElementById('recordProgressBar').style.width = '0%';
-
       recordInterval = setInterval(() => {
         elapsed += 1;
-        const pct = Math.min(100, (elapsed / targetSec) * 100);
         document.getElementById('recordTimerText').textContent = `${elapsed}s / ${targetSec}s`;
-        document.getElementById('recordProgressBar').style.width = `${pct}%`;
+        document.getElementById('recordProgressBar').style.width = `${Math.min(100, (elapsed / targetSec) * 100)}%`;
       }, 1000);
 
       recorder.ondataavailable = e => { if (e.data && e.data.size > 0) chunks.push(e.data); };
       recorder.onstop = () => {
-        cleanupExportTimers();
-        activeRecorder = null;
-        const blobType = mimeType || 'video/webm';
-        const blob = new Blob(chunks, { type: blobType });
-        if (blob.size < 1024) {
-          showToast('Hasil rekam terlalu kecil/kosong. Coba ulangi.', 'error');
-          return;
-        }
-        const ext = blobType.includes('mp4') ? 'mp4' : 'webm';
+        cleanupExport(); activeRecorder = null;
+        const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+        const ext = (mimeType || '').includes('mp4') ? 'mp4' : 'webm';
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = `ai-clip-${elapsed || targetSec}s-${Date.now()}.${ext}`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
+        a.href = url; a.download = `ai-clip-${tpl.id}-${elapsed || targetSec}s.${ext}`;
+        document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 3000);
-        showToast(`Video berhasil diunduh (${(blob.size / (1024 * 1024)).toFixed(2)} MB)!`);
+        showToast(`Video template "${tpl.name}" berhasil diunduh!`);
       };
 
       recorder.start(500);
-      recordTimeout = setTimeout(() => {
-        if (recorder.state !== 'inactive') recorder.stop();
-      }, targetSec * 1000);
-    }
-
-    function downloadAllSummary() {
-      const text = state.clips.map(c => `Judul: ${c.title}\nCaption: ${c.caption}\nHashtag: ${c.hashtags}\nDurasi: ${c.duration}s\n---`).join('\n\n');
-      const blob = new Blob([text], { type: 'text/plain' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'ai-clipping-studio-semua-metadata.txt';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Ringkasan & caption seluruh klip berhasil diunduh!');
+      recordTimeout = setTimeout(() => { if (recorder.state !== 'inactive') recorder.stop(); }, targetSec * 1000);
     }
 
     function copyActiveCaption() {
-      const active = state.clips.find(c => c.id === state.activeClipId);
-      const text = active ? `${active.caption}\n\n${active.hashtags}` : '';
+      const a = state.clips.find(c => c.id === state.activeClipId);
       const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      ta.remove();
-      showToast('Caption & hashtag disalin ke clipboard!');
+      ta.value = a ? `${a.caption}\n\n${a.hashtags}` : '';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      showToast('Caption disalin!');
     }
 
-    function shareActiveClip() {
-      const active = state.clips.find(c => c.id === state.activeClipId);
-      if (navigator.share && active) {
-        navigator.share({ title: active.title, text: `${active.caption} ${active.hashtags}` }).catch(() => {});
-      } else { copyActiveCaption(); }
-    }
-
-    function cleanupTempData() {
-      stopRecordingEarly();
-      if (state.localFileUrl) { URL.revokeObjectURL(state.localFileUrl); state.localFileUrl = null; state.localFileName = null; }
-      showToast('Cache & file sementara berhasil dibersihkan.');
+    function saveBackendConfig() {
+      localStorage.setItem('ai_clipping_pro_cfg', JSON.stringify({
+        api: document.getElementById('apiEndpointInput').value.trim(),
+        sb: document.getElementById('supabaseUrlInput').value.trim()
+      }));
+      showToast('Pengaturan backend disimpan.');
     }
 
     window.onload = function () {
-      loadState();
-      renderNav();
-      renderAudioLibrary();
-      renderTemplates();
-      updateDashboardStats();
-      resizePreviewCanvas();
-      drawCanvasFrame();
+      loadState(); renderNav(); renderTemplates(); renderAudioLibrary(); updateDashboardStats();
+      resizePreviewCanvas(); drawCanvasFrame();
     };
   </script>
 </body>
