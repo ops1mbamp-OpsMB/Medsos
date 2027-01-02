@@ -213,7 +213,13 @@
         <button class="btn btn-green" onclick="runAutoFix()">✨ AUTO FIX (Copy)</button>
         <button class="btn" onclick="downloadReviewReport()">⬇ DOWNLOAD REVIEW REPORT</button>
       </div>
-      <pre class="json-box" id="reviewOutput">// Upload MP4/MP3/JPG/SRT untuk analisis FFprobe metadata, scene changes, silence, black frames & rekomendasi.</pre>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px;padding:9px;background:var(--bg-deep);border:1px solid var(--border);border-radius:8px;">
+        <span class="pill sim" id="ytStatusPill">YouTube (yt-dlp): Check Backend</span>
+        <input id="ytUrlInput" type="text" placeholder="Tempel link YouTube (https://youtube.com/watch?v=... atau https://youtu.be/...)" style="flex:1;min-width:240px;" />
+        <button class="btn btn-sm btn-danger" onclick="importYouTube()">▶ Import YouTube (720p)</button>
+        <button class="btn btn-sm btn-primary" id="btnOpenInStudio" style="display:none;" onclick="openActiveInStudio()">🎬 Putar di Studio Preview</button>
+      </div>
+      <pre class="json-box" id="reviewOutput">// Upload MP4/MP3/JPG/SRT atau import link YouTube untuk analisis FFprobe metadata, scene changes & rekomendasi.</pre>
     </div>
   </section>
 
@@ -254,6 +260,10 @@
         </select>
         <button class="btn btn-gold" onclick="runAutoClip()">✂ AUTO CLIP &amp; GENERATE ALL</button>
       </div>
+      <div id="clipZipBar" style="display:none;margin-bottom:10px;">
+        <a id="clipZipLink" class="btn btn-sm btn-green" href="#" target="_blank" style="text-decoration:none;">📦 Unduh Semua Klip (ZIP)</a>
+      </div>
+      <div id="clipCardsGrid" class="tpl-grid" style="margin-bottom:10px;"></div>
       <pre class="json-box" id="clipOutput">// Upload video di Module 01 lalu klik AUTO CLIP untuk memotong klip MP4 nyata + ZIP export.</pre>
     </div>
   </section>
@@ -389,6 +399,12 @@
             const subSt = await (await fetch(`${STATE.backendUrl}/api/v13/subtitles/status`)).json();
             document.getElementById('whisperStatusPill').textContent = `Whisper: ${subSt.whisper}`;
           } catch(e){}
+          try {
+            const ytSt = await (await fetch(`${STATE.backendUrl}/api/v13/youtube/status`)).json();
+            const ytp = document.getElementById('ytStatusPill');
+            ytp.textContent = ytSt.yt_dlp_installed ? 'YouTube (yt-dlp): READY' : 'YouTube (yt-dlp): NOT_INSTALLED';
+            ytp.className = ytSt.yt_dlp_installed ? 'pill live' : 'pill off';
+          } catch(e){}
           return;
         }
       } catch(e){}
@@ -494,8 +510,52 @@
       const fd = new FormData(); fd.append('file', file);
       const data = await (await fetch(`${STATE.backendUrl}/api/v13/upload`, { method: 'POST', body: fd })).json();
       STATE.activeAssetId = data.asset_id;
+      STATE.activeStoredPath = data.stored_path;
       document.getElementById('activeAssetLabel').textContent = data.original_filename;
       out.textContent = JSON.stringify(data, null, 2);
+      if (data.asset_type === 'video' && data.stored_path) {
+        loadVideoPathIntoStudio(data.stored_path, data.original_filename);
+        document.getElementById('btnOpenInStudio').style.display = 'inline-flex';
+      }
+    }
+
+    function loadVideoPathIntoStudio(storedPath, label) {
+      const url = `${STATE.backendUrl}/api/v13/download?path=${encodeURIComponent(storedPath)}`;
+      const v = document.getElementById('studioVideo');
+      document.getElementById('studioCanvas').style.display = 'none';
+      v.src = url;
+      v.controls = true;
+      v.style.display = 'block';
+      document.getElementById('activeAssetLabel').textContent = label || 'Loaded Video';
+    }
+
+    function openActiveInStudio() {
+      if (STATE.activeStoredPath) loadVideoPathIntoStudio(STATE.activeStoredPath, document.getElementById('activeAssetLabel').textContent);
+      switchTab('studio', document.querySelectorAll('.tab-btn')[0]);
+    }
+
+    async function importYouTube() {
+      const url = document.getElementById('ytUrlInput').value.trim();
+      const out = document.getElementById('reviewOutput');
+      if (!STATE.backendOnline) return alert('Backend FastAPI V13 sedang offline.');
+      if (!url) return alert('Tempel URL YouTube terlebih dahulu.');
+      out.textContent = 'Mengunduh video YouTube (maks 720p)... mohon tunggu...';
+      try {
+        const res = await fetch(`${STATE.backendUrl}/api/v13/youtube/import`, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ url, max_height: 720 })
+        });
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+        if (res.ok && data.asset_id) {
+          STATE.activeAssetId = data.asset_id;
+          STATE.activeStoredPath = data.stored_path;
+          loadVideoPathIntoStudio(data.stored_path, data.original_filename);
+          document.getElementById('btnOpenInStudio').style.display = 'inline-flex';
+        }
+      } catch (e) {
+        out.textContent = 'Error import YouTube: ' + e.message;
+      }
     }
 
     async function runReview() {
@@ -570,6 +630,26 @@
         body: JSON.stringify({ duration_sec: Number(document.getElementById('clipDur').value), aspect_ratio: document.getElementById('clipAspect').value, max_clips: 4 })
       })).json();
       document.getElementById('clipOutput').textContent = JSON.stringify(data, null, 2);
+      if (data.zip_path) {
+        document.getElementById('clipZipBar').style.display = 'block';
+        document.getElementById('clipZipLink').href = `${STATE.backendUrl}/api/v13/download?path=${encodeURIComponent(data.zip_path)}`;
+      }
+      const grid = document.getElementById('clipCardsGrid');
+      if (Array.isArray(data.clips) && data.clips.length) {
+        grid.innerHTML = data.clips.map(c => {
+          const vUrl = `${STATE.backendUrl}/api/v13/download?path=${encodeURIComponent(c.video_path)}`;
+          const tUrl = c.thumbnail_path ? `${STATE.backendUrl}/api/v13/download?path=${encodeURIComponent(c.thumbnail_path)}` : '';
+          return `<div class="tpl-card">
+            ${tUrl ? `<img src="${tUrl}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:6px;margin-bottom:4px;" />` : ''}
+            <div style="font-weight:700;font-size:12px;">${c.suggested_title}</div>
+            <div class="small-muted">${c.start_sec}s – ${c.end_sec}s (${c.duration_sec}s) • ${c.aspect_ratio}</div>
+            <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:4px;">
+              <button class="btn btn-sm btn-primary" onclick="loadVideoPathIntoStudio(${JSON.stringify(c.video_path)}, ${JSON.stringify(c.suggested_title)});switchTab('studio', document.querySelectorAll('.tab-btn')[0]);">▶ Putar</button>
+              <a class="btn btn-sm btn-green" href="${vUrl}" download style="text-decoration:none;">⬇ MP4</a>
+            </div>
+          </div>`;
+        }).join('');
+      }
     }
 
     function exportSubClient(fmt) {
