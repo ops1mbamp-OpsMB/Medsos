@@ -110,6 +110,15 @@
     <button class="tab-btn" onclick="switchTab('tests', this)">✅ Acceptance Tests (M10)</button>
   </nav>
 
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--bg-panel);border:1px solid var(--border-light);border-radius:10px;padding:8px 12px;margin-bottom:12px;">
+    <span style="font-size:11px;font-weight:700;color:var(--gold);">📂 VIDEO/AUDIO TERSIMPAN:</span>
+    <select id="savedAssetSelect" style="flex:1;min-width:220px;" onchange="selectSavedAsset(this.value)">
+      <option value="">-- Klik Refresh atau Upload / Import YouTube --</option>
+    </select>
+    <button class="btn btn-sm btn-primary" onclick="refreshSavedAssets()">↻ Refresh Daftar</button>
+    <button class="btn btn-sm btn-green" onclick="openActiveInStudio()">🎬 Putar Aktif</button>
+  </div>
+
   <!-- MODULE 03: STUDIO PREVIEW (4-PANE PROFESSIONAL LAYOUT) -->
   <section id="tab-studio" class="tab-panel active">
     <div class="card">
@@ -304,7 +313,9 @@
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="saveBrandKitUI()">💾 Save Brand Kit</button>
+        <label class="small-muted" style="display:flex;align-items:center;gap:5px;"><input type="checkbox" id="brandFastPreview" checked /> Preview Cepat (15 detik pertama)</label>
         <button class="btn btn-gold" onclick="applyBrandingUI()">✨ Apply to Active Video (FFmpeg)</button>
+        <a id="brandingDownloadLink" class="btn btn-sm btn-green" style="display:none;text-decoration:none;" href="#" download>⬇ Unduh Hasil MP4</a>
       </div>
       <pre class="json-box" id="brandingOutput" style="margin-top:10px;">// Brand Kits tersimpan di backend / localStorage dan dapat diterapkan saat rendering.</pre>
     </div>
@@ -395,6 +406,7 @@
           pill.className = 'pill live';
           pill.textContent = `● V${d.version || '13.0.0'} ONLINE (FFmpeg: ${d.ffmpeg ? 'ON' : 'OFF'})`;
           loadTemplates();
+          refreshSavedAssets();
           try {
             const subSt = await (await fetch(`${STATE.backendUrl}/api/v13/subtitles/status`)).json();
             document.getElementById('whisperStatusPill').textContent = `Whisper: ${subSt.whisper}`;
@@ -558,11 +570,49 @@
       }
     }
 
+    STATE.savedAssets = [];
+
+    async function refreshSavedAssets() {
+      if (!STATE.backendOnline) return;
+      try {
+        const res = await (await fetch(`${STATE.backendUrl}/api/v13/assets`)).json();
+        STATE.savedAssets = res.assets || [];
+        const sel = document.getElementById('savedAssetSelect');
+        if (!sel) return;
+        sel.innerHTML = '<option value="">-- Pilih video/audio tersimpan di workspace/uploads --</option>' +
+          STATE.savedAssets.map(a => {
+            const dur = a.metadata?.duration_sec ? ` • ${Math.round(a.metadata.duration_sec)}s` : '';
+            return `<option value="${a.asset_id}" ${a.asset_id===STATE.activeAssetId?'selected':''}>[${a.asset_type.toUpperCase()}] ${a.original_filename}${dur}</option>`;
+          }).join('');
+      } catch(e){}
+    }
+
+    function selectSavedAsset(assetId) {
+      const a = STATE.savedAssets.find(x => x.asset_id === assetId);
+      if (!a) return;
+      STATE.activeAssetId = a.asset_id;
+      STATE.activeStoredPath = a.stored_path;
+      document.getElementById('activeAssetLabel').textContent = a.original_filename;
+      document.getElementById('reviewOutput').textContent = JSON.stringify(a, null, 2);
+      if (a.asset_type === 'video' && a.stored_path) {
+        loadVideoPathIntoStudio(a.stored_path, a.original_filename);
+        const btn = document.getElementById('btnOpenInStudio');
+        if (btn) btn.style.display = 'inline-flex';
+      }
+    }
+
     async function runReview() {
-      if (!STATE.backendOnline || !STATE.activeAssetId) return alert('Upload file ke backend V13 terlebih dahulu.');
-      const data = await (await fetch(`${STATE.backendUrl}/api/v13/review/${STATE.activeAssetId}`, { method: 'POST' })).json();
-      STATE.lastReview = data;
-      document.getElementById('reviewOutput').textContent = JSON.stringify(data, null, 2);
+      if (!STATE.backendOnline || !STATE.activeAssetId) return alert('Pilih video di bar atas atau Upload file terlebih dahulu.');
+      const out = document.getElementById('reviewOutput');
+      out.textContent = '⏳ Sedang menganalisis video dengan FFprobe/FFmpeg (maks 120 detik pertama)... mohon tunggu...';
+      try {
+        const res = await fetch(`${STATE.backendUrl}/api/v13/review/${STATE.activeAssetId}`, { method: 'POST' });
+        const data = await res.json();
+        STATE.lastReview = data;
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch(e) {
+        out.textContent = 'Error Review: ' + e.message;
+      }
     }
 
     async function runAutoFix() {
@@ -624,12 +674,17 @@
     }
 
     async function runAutoClip() {
-      if (!STATE.backendOnline || !STATE.activeAssetId) return alert('Upload video ke backend V13 terlebih dahulu.');
-      const data = await (await fetch(`${STATE.backendUrl}/api/v13/clip/${STATE.activeAssetId}`, {
+      if (!STATE.backendOnline || !STATE.activeAssetId) return alert('Pilih video di bar atas atau Upload/Import YouTube terlebih dahulu.');
+      const out = document.getElementById('clipOutput');
+      out.textContent = '⏳ Sedang memotong & re-encode klip MP4 dengan FFmpeg (butuh 20–90 detik di CPU)... mohon jangan tutup CMD...';
+      document.getElementById('clipCardsGrid').innerHTML = '';
+      document.getElementById('clipZipBar').style.display = 'none';
+      const res = await fetch(`${STATE.backendUrl}/api/v13/clip/${STATE.activeAssetId}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ duration_sec: Number(document.getElementById('clipDur').value), aspect_ratio: document.getElementById('clipAspect').value, max_clips: 4 })
-      })).json();
-      document.getElementById('clipOutput').textContent = JSON.stringify(data, null, 2);
+      });
+      const data = await res.json();
+      out.textContent = JSON.stringify(data, null, 2);
       if (data.zip_path) {
         document.getElementById('clipZipBar').style.display = 'block';
         document.getElementById('clipZipLink').href = `${STATE.backendUrl}/api/v13/download?path=${encodeURIComponent(data.zip_path)}`;
@@ -682,12 +737,32 @@
     }
 
     async function applyBrandingUI() {
-      if (!STATE.backendOnline || !STATE.activeAssetId) return alert('Upload video ke backend V13 terlebih dahulu.');
-      const res = await (await fetch(`${STATE.backendUrl}/api/v13/branding/apply/${STATE.activeAssetId}`, {
-        method: 'POST', headers: {'Content-Type':'application/json'},
-        body: JSON.stringify({ preset: document.getElementById('kitPreset').value, watermark_text: document.getElementById('kitWatermark').value })
-      })).json();
-      document.getElementById('brandingOutput').textContent = JSON.stringify(res, null, 2);
+      if (!STATE.backendOnline || !STATE.activeAssetId) return alert('Pilih video di bar atas atau Upload/Import YouTube terlebih dahulu.');
+      const out = document.getElementById('brandingOutput');
+      const fast = document.getElementById('brandFastPreview').checked;
+      out.textContent = fast
+        ? '⏳ Memproses Preview Cepat Color & Watermark (15 detik pertama)...'
+        : '⏳ Memproses seluruh video dengan FFmpeg (bisa beberapa menit di CPU)...';
+      try {
+        const resp = await fetch(`${STATE.backendUrl}/api/v13/branding/apply/${STATE.activeAssetId}`, {
+          method: 'POST', headers: {'Content-Type':'application/json'},
+          body: JSON.stringify({
+            preset: document.getElementById('kitPreset').value,
+            watermark_text: document.getElementById('kitWatermark').value,
+            preview_max_sec: fast ? 15 : null
+          })
+        });
+        const res = await resp.json();
+        out.textContent = JSON.stringify(res, null, 2);
+        if (resp.ok && res.output_path) {
+          const dl = document.getElementById('brandingDownloadLink');
+          dl.href = `${STATE.backendUrl}/api/v13/download?path=${encodeURIComponent(res.output_path)}`;
+          dl.style.display = 'inline-flex';
+          loadVideoPathIntoStudio(res.output_path, 'Branded Output');
+        }
+      } catch(e) {
+        out.textContent = 'Error Color & Branding: ' + e.message;
+      }
     }
 
     async function runVoiceFxUI() {
